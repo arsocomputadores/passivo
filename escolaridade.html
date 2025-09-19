@@ -407,31 +407,59 @@
 
                         <div class="form-group">
                             <label for="tipo_declaracao"><i class="fas fa-file-alt"></i> Tipo de Declaração</label>
-                            <select id="tipo_declaracao" name="tipo_declaracao" required>
+                            <select id="tipo_declaracao" name="tipo_declaracao" onchange="showConditionalFields()" required>
                                 <option value="">Selecione o tipo</option>
                                 <option value="escolaridade">Declaração de Escolaridade</option>
                                 <option value="conclusao">Declaração de Conclusão</option>
                             </select>
                         </div>
 
-                        <div class="form-group">
-                            <label for="nivel_ensino"><i class="fas fa-school"></i> Nível de Ensino</label>
-                            <select id="nivel_ensino" name="nivel_ensino" required>
-                                <option value="">Selecione</option>
-                                <option value="fundamental">Ensino Fundamental</option>
-                                <option value="medio">Ensino Médio</option>
-                                <option value="eja">EJA</option>
-                            </select>
+                        <!-- Campos condicionais para Declaração de Conclusão -->
+                        <div id="conclusao_fields" style="display: none;">
+                            <div class="form-group">
+                                <label for="nivel_conclusao"><i class="fas fa-graduation-cap"></i> Nível de Ensino Concluído</label>
+                                <select id="nivel_conclusao" name="nivel_conclusao" onchange="showDataConclusao()">
+                                    <option value="">Selecione</option>
+                                    <option value="fundamental">Ensino Fundamental</option>
+                                    <option value="medio">Ensino Médio</option>
+                                </select>
+                            </div>
+
+                            <div id="data_conclusao_field" class="form-group" style="display: none;">
+                                <label for="data_conclusao"><i class="fas fa-calendar-check"></i> Data de Conclusão</label>
+                                <input type="date" id="data_conclusao" name="data_conclusao">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="ano_conclusao"><i class="fas fa-calendar-alt"></i> Ano de Conclusão</label>
+                                <input type="number" id="ano_conclusao" name="ano_conclusao" min="1990" max="2030" placeholder="Ex: 2023">
+                            </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="ano_serie"><i class="fas fa-list-ol"></i> Ano/Série</label>
-                            <input type="text" id="ano_serie" name="ano_serie" placeholder="Ex: 9º ano, 3ª série" required>
-                        </div>
+                        <!-- Campos para Declaração de Escolaridade -->
+                        <div id="escolaridade_fields" style="display: none;">
+                            <div class="form-group">
+                                <label for="nivel_ensino"><i class="fas fa-school"></i> Nível de Ensino</label>
+                                <select id="nivel_ensino" name="nivel_ensino" onchange="showSeriesOptions()">
+                                    <option value="">Selecione</option>
+                                    <option value="EJA">Educação de Jovens e Adultos</option>
+                                    <option value="EF8">Ensino Fundamental de 8 anos</option>
+                                    <option value="EF9">Ensino Fundamental de 9 anos</option>
+                                    <option value="medio">Ensino Médio</option>
+                                </select>
+                            </div>
 
-                        <div class="form-group">
-                            <label for="ano_letivo"><i class="fas fa-calendar-alt"></i> Ano Letivo</label>
-                            <input type="number" id="ano_letivo" name="ano_letivo" min="1990" max="2030" required>
+                            <div class="form-group">
+                                <label for="ano_serie"><i class="fas fa-list-ol"></i> Ano/Série/Etapa</label>
+                                <select id="ano_serie" name="ano_serie">
+                                    <option value="">Selecione o nível de ensino primeiro</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="ano_letivo"><i class="fas fa-calendar-alt"></i> Ano Letivo</label>
+                                <input type="number" id="ano_letivo" name="ano_letivo" min="1990" max="2030" placeholder="Ex: 2024">
+                            </div>
                         </div>
 
                         <div class="form-group">
@@ -478,6 +506,97 @@
             return `${day}/${month}/${year}`;
         }
 
+        function showConditionalFields() {
+            const tipoDeclaracao = document.getElementById('tipo_declaracao').value;
+            const conclusaoFields = document.getElementById('conclusao_fields');
+            const escolaridadeFields = document.getElementById('escolaridade_fields');
+            const dataConclusaoField = document.getElementById('data_conclusao_field');
+
+            // Esconder todos os campos condicionais primeiro
+            conclusaoFields.style.display = 'none';
+            escolaridadeFields.style.display = 'none';
+            dataConclusaoField.style.display = 'none';
+
+            // Limpar campos
+            document.getElementById('nivel_conclusao').value = '';
+            document.getElementById('data_conclusao').value = '';
+            document.getElementById('ano_conclusao').value = '';
+            document.getElementById('nivel_ensino').value = '';
+            document.getElementById('ano_serie').innerHTML = '<option value="">Selecione o nível de ensino primeiro</option>';
+            document.getElementById('ano_letivo').value = '';
+
+            // Mostrar campos baseado no tipo selecionado
+            if (tipoDeclaracao === 'conclusao') {
+                conclusaoFields.style.display = 'block';
+                // Tornar campos obrigatórios
+                document.getElementById('nivel_conclusao').required = true;
+                document.getElementById('ano_conclusao').required = true;
+                document.getElementById('nivel_ensino').required = false;
+                document.getElementById('ano_serie').required = false;
+                document.getElementById('ano_letivo').required = false;
+            } else if (tipoDeclaracao === 'escolaridade') {
+                escolaridadeFields.style.display = 'block';
+                // Tornar campos obrigatórios
+                document.getElementById('nivel_conclusao').required = false;
+                document.getElementById('data_conclusao').required = false;
+                document.getElementById('ano_conclusao').required = false;
+                document.getElementById('nivel_ensino').required = true;
+                document.getElementById('ano_serie').required = true;
+                document.getElementById('ano_letivo').required = true;
+            }
+        }
+
+        function showDataConclusao() {
+            const nivelConclusao = document.getElementById('nivel_conclusao').value;
+            const dataConclusaoField = document.getElementById('data_conclusao_field');
+
+            if (nivelConclusao === 'medio') {
+                dataConclusaoField.style.display = 'block';
+                document.getElementById('data_conclusao').required = true;
+            } else {
+                dataConclusaoField.style.display = 'none';
+                document.getElementById('data_conclusao').required = false;
+                document.getElementById('data_conclusao').value = '';
+            }
+        }
+
+        function showSeriesOptions() {
+            const nivelEnsino = document.getElementById('nivel_ensino').value;
+            const anoSerieSelect = document.getElementById('ano_serie');
+
+            anoSerieSelect.innerHTML = `<option value="">Selecione a Série/Etapa</option>`;
+
+            if (nivelEnsino === 'EJA') {
+                anoSerieSelect.innerHTML += `
+                    <option value="1ª etapa - 3º segmento">1ª etapa - 3º segmento</option>
+                    <option value="2ª etapa - 3º segmento">2ª etapa - 3º segmento</option>
+                    <option value="3ª etapa - 3º segmento">3ª etapa - 3º segmento</option>
+                `;
+            } else if (nivelEnsino === 'EF8') {
+                anoSerieSelect.innerHTML += `
+                    <option value="5ª série">5ª série</option>
+                    <option value="6ª série">6ª série</option>
+                    <option value="7ª série">7ª série</option>
+                    <option value="8ª série">8ª série</option>
+                    <option value="Classe de Aceleração">Classe de Aceleração</option>
+                `;
+            } else if (nivelEnsino === 'EF9') {
+                anoSerieSelect.innerHTML += `
+                    <option value="6º ano">6º ano</option>
+                    <option value="7º ano">7º ano</option>
+                    <option value="8º ano">8º ano</option>
+                    <option value="9º ano">9º ano</option>
+                    <option value="Correção de Fluxo">Correção de Fluxo</option>
+                `;
+            } else if (nivelEnsino === 'medio') {
+                anoSerieSelect.innerHTML += `
+                    <option value="1º ano">1º ano</option>
+                    <option value="2º ano">2º ano</option>
+                    <option value="3º ano">3º ano</option>
+                `;
+            }
+        }
+
         function gerarDeclaracao() {
             const nomeAluno = document.getElementById('nome_aluno').value;
             const dataNascimento = formatDate(document.getElementById('data_nascimento').value);
@@ -488,14 +607,34 @@
             const observacoes = document.getElementById('observacoes').value;
             const dataMatricula = formatDate(document.getElementById('data_matricula').value);
             const tipoDeclaracao = document.getElementById('tipo_declaracao').value;
-            const nivelEnsino = document.getElementById('nivel_ensino').value;
-            const anoSerie = document.getElementById('ano_serie').value;
-            const anoLetivo = document.getElementById('ano_letivo').value;
             const dataEmissao = new Date().toLocaleDateString('pt-BR');
 
             let conteudoDeclaracao = '';
             
             if (tipoDeclaracao === 'escolaridade') {
+                const nivelEnsino = document.getElementById('nivel_ensino').value;
+                const anoSerie = document.getElementById('ano_serie').value;
+                const anoLetivo = document.getElementById('ano_letivo').value;
+
+                // Converter o código do nível para texto legível
+                let nivelEnsinoTexto = '';
+                switch(nivelEnsino) {
+                    case 'EJA':
+                        nivelEnsinoTexto = 'Educação de Jovens e Adultos';
+                        break;
+                    case 'EF8':
+                        nivelEnsinoTexto = 'Ensino Fundamental de 8 anos';
+                        break;
+                    case 'EF9':
+                        nivelEnsinoTexto = 'Ensino Fundamental de 9 anos';
+                        break;
+                    case 'medio':
+                        nivelEnsinoTexto = 'Ensino Médio';
+                        break;
+                    default:
+                        nivelEnsinoTexto = nivelEnsino;
+                }
+
                 conteudoDeclaracao = `
                     <p style="text-align: center;">GOVERNO DO DISTRITO FEDERAL</p>
                     <p style="text-align: center;">SECRETARIA DE ESTADO DE EDUCAÇÃO</p>
@@ -503,7 +642,7 @@
                     <p style="text-align: center;">CENTRO DE ENSINO FUNDAMENTAL 411 DE SAMAMBAIA</p>
                     <p style="text-align: center;">TEL.: 3318-2454</p><br><br><br>
                     <strong><p style="text-align: center;">DECLARAÇÃO DE ESCOLARIDADE</p></strong><br><br><br>
-                    <p style="text-align: justify;">Declaro para os devidos fins que <strong>${nomeAluno}</strong>, nascido(a) em ${dataNascimento} - ${cidadeEstado}, filho(a) de ${nomeMae} e ${nomePai}, residente na ${endereco}, está regularmente matriculado(a) nesta Unidade Escolar desde ${dataMatricula}, cursando o ${anoSerie} do ${nivelEnsino} no ano letivo de ${anoLetivo}.</p>
+                    <p style="text-align: justify;">Declaro para os devidos fins que <strong>${nomeAluno}</strong>, nascido(a) em ${dataNascimento} - ${cidadeEstado}, filho(a) de ${nomeMae} e ${nomePai}, residente na ${endereco}, está regularmente matriculado(a) nesta Unidade Escolar desde ${dataMatricula}, cursando o ${anoSerie} do ${nivelEnsinoTexto} no ano letivo de ${anoLetivo}.</p>
                     <p style="text-align: justify;">Por ser expressão da verdade, firmo a presente declaração.</p><br><br><br><br>
                     <p style="text-align: right;">Samambaia - DF, ${dataEmissao}</p><br>
                     <div style="text-align: center; margin-top: 50px;">
@@ -513,6 +652,22 @@
                     </div>
                 `;
             } else if (tipoDeclaracao === 'conclusao') {
+                const nivelConclusao = document.getElementById('nivel_conclusao').value;
+                const dataConclusao = document.getElementById('data_conclusao').value;
+                const anoConclusao = document.getElementById('ano_conclusao').value;
+
+                let nivelConclusaoTexto = '';
+                let textoConclusao = '';
+
+                if (nivelConclusao === 'fundamental') {
+                    nivelConclusaoTexto = 'Ensino Fundamental';
+                    textoConclusao = `concluiu o ${nivelConclusaoTexto} nesta Unidade Escolar no ano de ${anoConclusao}`;
+                } else if (nivelConclusao === 'medio') {
+                    nivelConclusaoTexto = 'Ensino Médio';
+                    const dataConclusaoFormatada = dataConclusao ? formatDate(dataConclusao) : '';
+                    textoConclusao = `concluiu o ${nivelConclusaoTexto} nesta Unidade Escolar em ${dataConclusaoFormatada}`;
+                }
+
                 conteudoDeclaracao = `
                     <p style="text-align: center;">GOVERNO DO DISTRITO FEDERAL</p>
                     <p style="text-align: center;">SECRETARIA DE ESTADO DE EDUCAÇÃO</p>
@@ -520,7 +675,7 @@
                     <p style="text-align: center;">CENTRO DE ENSINO FUNDAMENTAL 411 DE SAMAMBAIA</p>
                     <p style="text-align: center;">TEL.: 3318-2454</p><br><br><br>
                     <strong><p style="text-align: center;">DECLARAÇÃO DE CONCLUSÃO</p></strong><br><br><br>
-                    <p style="text-align: justify;">Declaro para os devidos fins que <strong>${nomeAluno}</strong>, nascido(a) em ${dataNascimento} - ${cidadeEstado}, filho(a) de ${nomeMae} e ${nomePai}, residente na ${endereco}, concluiu o ${anoSerie} do ${nivelEnsino} nesta Unidade Escolar no ano letivo de ${anoLetivo}.</p>
+                    <p style="text-align: justify;">Declaro para os devidos fins que <strong>${nomeAluno}</strong>, nascido(a) em ${dataNascimento} - ${cidadeEstado}, filho(a) de ${nomeMae} e ${nomePai}, residente na ${endereco}, ${textoConclusao}.</p>
                     <p style="text-align: justify;">Por ser expressão da verdade, firmo a presente declaração.</p><br><br><br><br>
                     <p style="text-align: right;">Samambaia - DF, ${dataEmissao}</p><br>
                     <div style="text-align: center; margin-top: 50px;">

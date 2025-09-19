@@ -312,7 +312,7 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
         
         <form method="post" action="./controller/login.php" id="loginForm">
             <div class="input-group">
-                <label for="username">Usuário</label>
+                <label for="username">Usuário:</label>
                 <div class="input-wrapper">
                     <input type="text" id="username" name="username" placeholder="Digite seu usuário" required>
                     <i class="fas fa-user"></i>
@@ -320,7 +320,7 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
             </div>
             
             <div class="input-group">
-                <label for="password">Senha</label>
+                <label for="password">Senha:</label>
                 <div class="input-wrapper">
                     <input type="password" id="password" name="password" placeholder="Digite sua senha" required>
                     <i class="fas fa-lock"></i>
@@ -383,7 +383,7 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
         // Aplicar efeito de digitação após carregamento
         setTimeout(() => {
             const subtitle = document.querySelector('.subtitle');
-            typeWriter(subtitle, 'Sistema de Consulta Passivo Escolar', 50);
+            typeWriter(subtitle, 'Sistema de Consulta Passivo Escolar e Emissão de Declarações', 50);
         }, 1000);
     </script>
 </body>
