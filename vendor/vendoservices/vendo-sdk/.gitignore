@@ -1,7 +1,0 @@
-composer.lock
-vendor/
-.idea/
-.phpunit.cache/*
-!.phpunit.cache/.gitkeep
-/report/
-.env_*
