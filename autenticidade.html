@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Declaração de Autenticidade</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .documento {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 25mm 20mm;
+      box-sizing: border-box;
+      background: white;
+    }
+
+    .cabecalho {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .cabecalho img {
+      width: 80px;
+      margin-bottom: 15px;
+    }
+
+    .titulo {
+      text-align: center;
+      font-size: 16px;
+      font-weight: bold;
+      margin: 40px 0 60px;
+    }
+
+    .paragrafo {
+      text-align: justify;
+      margin-bottom: 30px;
+      line-height: 2;
+      font-size: 12px;
+    }
+
+    .assinaturas {
+      margin-top: 100px;
+    }
+
+    .contato {
+      position: fixed;
+      bottom: 25mm;
+      width: calc(100% - 40mm);
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      body {
+        margin: 0;
+      }
+    }
+
+    .documento {
+      max-width: 210mm;  /* A4 width */
+      margin: auto;
+      padding: 20px;
+      background: white;
+      border: 1px solid #ccc;
+    }
+
+    /* Adjust content width for better readability */
+    .paragrafo {
+      max-width: 180mm;
+      margin: 0 auto 20px;
+    }
+
+    .cabecalho {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .cabecalho img {
+      max-width: 100px;
+      margin-bottom: 10px;
+    }
+
+    .cabecalho h1 {
+      font-size: 14px;
+      margin: 5px 0;
+    }
+
+    .cabecalho h2 {
+      font-size: 12px;
+      margin: 5px 0;
+    }
+
+    .documento {
+      max-width: 800px;
+      margin: auto;
+      padding: 40px;
+      background: white;
+      border: 1px solid #ccc;
+    }
+
+    .titulo {
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 40px;
+    }
+
+    .paragrafo {
+      text-align: justify;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .assinaturas {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 60px;
+    }
+
+    .assinatura {
+      text-align: center;
+      width: 45%;
+    }
+
+    .contato {
+      margin-top: 40px;
+      font-size: 14px;
+    }
+
+    /* Add editable field styles */
+    .editavel {
+      border-bottom: 1px solid #999;
+      min-width: 50px;
+      display: inline-block;
+      padding: 0 5px;
+    }
+
+    .editavel:empty:before {
+      content: "Digite aqui";
+      color: #999;
+    }
+
+    .editavel:focus {
+      outline: none;
+      border-bottom: 2px solid #666;
+    }
+
+    /* Add print-specific styles for editable fields */
+    @media print {
+      .editavel {
+        border-bottom: none;
+      }
+      .editavel:empty:before {
+        content: "_________";
+        color: #000;
+      }
+    }
+    /* Add button styles */
+        .botoes {
+          text-align: center;
+          margin: 20px auto;
+          padding: 20px;
+        }
+    
+        .botoes button {
+          background-color: #007bff;
+          color: white;
+          padding: 12px 24px;
+          border: none;
+          border-radius: 4px;
+          cursor: pointer;
+          margin: 0 10px;
+          font-size: 14px;
+          transition: background-color 0.3s;
+        }
+    
+        .botoes button:hover {
+          background-color: #0056b3;
+        }
+    
+        @media print {
+          .no-print {
+            display: none;
+          }
+        }
+      </style>
+    </head>
+<body>
+  <div class="documento">
+    <div class="cabecalho">
+      <img src="brasao.png" alt="Brasão">
+      <h1>GOVERNO DO DISTRITO FEDERAL</h1>
+      <h1>SECRETARIA DE ESTADO DE EDUCAÇÃO</h1>
+      <h2>COORDENAÇÃO REGIONAL DE ENSINO DE SAMAMBAIA</h2>
+      <h2>CENTRO DE ENSINO FUNDAMENTAL 411 DE SAMAMBAIA</h2>
+    </div>
+
+    <div class="titulo">DECLARAÇÃO DE AUTENTICIDADE</div>
+
+    <div class="paragrafo">
+      Declaramos a autenticidade e regularidade do <span contenteditable="true" class="editavel"></span> emitido por esta unidade escolar, em favor de <span contenteditable="true" class="editavel"></span>, CPF <span contenteditable="true" class="editavel"></span>, que concluiu o <span contenteditable="true" class="editavel"></span>.
+    </div>
+
+    <div class="paragrafo">
+      Informamos que o referido <span contenteditable="true" class="editavel"></span> comprova a conclusão do curso, a qual foi registrada no livro <span contenteditable="true" class="editavel"></span>, folha <span contenteditable="true" class="editavel"></span>, sob nº <span contenteditable="true" class="editavel"></span>, tendo sido publicada no DODF nº <span contenteditable="true" class="editavel"></span>, de <span contenteditable="true" class="editavel"></span>.
+    </div>
+
+    <div class="paragrafo">
+      <span contenteditable="true" class="editavel">SAMAMBAIA</span>-DF, <span contenteditable="true" class="editavel"></span> de <span contenteditable="true" class="editavel"></span> de <span contenteditable="true" class="editavel"></span>.
+    </div>
+
+    <div class="assinaturas">
+      <div class="assinatura">
+        ___________________________<br>
+        Diretor
+      </div>
+      <div class="assinatura">
+        ___________________________<br>
+        Secretário Escolar
+      </div>
+    </div>
+
+    <div class="contato">
+      Telefone: [INSIRA O TELEFONE] <br>
+      E-mail: [INSIRA O E-MAIL] <br>
+      Outros contatos: [LINKS OU REDES SOCIAIS]
+    </div>
+  </div>
+
+  <div class="botoes no-print">
+    <button onclick="gerarDeclaracao()">Gerar Declaração</button>
+    <button onclick="window.print()">Imprimir</button>
+    <button onclick="gerarPDF()">Gerar PDF</button>
+  </div>
+
+  <script>
+    function gerarDeclaracao() {
+      document.querySelectorAll('.editavel').forEach(field => {
+        if (!field.textContent.trim()) {
+          field.textContent = 'Preencher';
+        }
+      });
+    }
+
+    function gerarPDF() {
+      window.print();
+    }
+  </script>
+</body>
+</html>

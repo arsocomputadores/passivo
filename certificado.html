@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Certificado EJA</title>
+    <style>
+        @page {
+            size: A4 landscape;
+            margin: 20mm;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            line-height: 1.5;
+            margin: 0;
+            padding: 20px;
+            max-width: 297mm; /* A4 landscape width */
+        }
+        .header-info {
+            margin-bottom: 20px;
+        }
+        .main-text {
+            text-align: justify;
+            margin: 30px 0;
+            line-height: 1.8;
+        }
+        .signatures {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 60px;
+        }
+        .signature {
+            width: 180px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header-info">
+        <p>Instituição de Ensino: <input type="text" class="input-line" style="width: 70%;"></p>
+        <p>Endereço: <input type="text" class="input-line" style="width: 80%;"></p>
+        <p>Fundamentação Legal: <input type="text" class="input-line" style="width: 75%;</p>
+    </div>
+
+    <div class="main-text">
+        O Diretor do(a) <input type="text" class="input-line" style="width: 50%;">, considerando a conclusão do 
+        ENSINO MÉDIO - EDUCAÇÃO DE JOVENS E ADULTOS, em <input type="date" class="input-line" style="width: 120px;">, confere o certificado a
+        <input type="text" class="input-line" style="width: 60%;">, 
+        nascido(a) em <input type="date" class="input-line" style="width: 120px;">, 
+        nacionalidade <input type="text" class="input-line" style="width: 100px;" value="BRASILEIRA">, 
+        natural de <input type="text" class="input-line" style="width: 100px;"> - <input type="text" class="input-line" style="width: 30px;">, 
+        portador da carteira de identidade nº <input type="text" class="input-line" style="width: 100px;">, 
+        expedida pelo(a) <input type="text" class="input-line" style="width: 80px;">, 
+        em <input type="date" class="input-line" style="width: 120px;">.
+    </div>
+
+    <div style="text-align: right; margin: 40px 0;">
+        SAMAMBAIA DF, <input type="date" class="input-line" style="width: 120px;">
+    </div>
+
+    <div class="signatures">
+        <div class="signature">
+            Diretor(a)
+        </div>
+        <div class="signature">
+            Titulado(a)
+        </div>
+        <div class="signature">
+            Secretário(a) Escolar
+        </div>
+    </div>
+
+    <div class="no-print" style="text-align: center; margin-top: 40px;">
+        <button onclick="window.print()" style="padding: 10px 20px; font-size: 14px; cursor: pointer;">Imprimir Certificado</button>
+    </div>
+</body>
+</html>

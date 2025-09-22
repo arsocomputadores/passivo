@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico Escolar do Ensino Fundamental</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @media print {
+            body { 
+                margin: 0;
+                padding: 0;
+                width: 210mm;
+                height: 297mm;
+                font-size: 10px;
+            }
+            @page {
+                size: A4;
+                margin: 8mm;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 10px;
+            font-size: 11px;
+            line-height: 1.2;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 75px;
+            margin-right: 15px;
+        }
+
+        .header-text {
+            flex: 1;
+            text-align: center;
+        }
+
+        .header h3 {
+            margin: 2px 0;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .header p {
+            margin: 2px 0;
+            font-size: 10px;
+        }
+
+        .titulo-principal {
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            margin: 15px 0;
+            text-decoration: underline;
+        }
+
+        .subtitle {
+            font-size: 10px;
+            margin: 10px 0;
+            text-align: justify;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 5px 0;
+            border: 1px solid #000;
+        }
+
+        td, th {
+            border: 1px solid #000;
+            padding: 2px;
+            text-align: left;
+            font-size: 10px;
+        }
+
+        th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            padding: 1px;
+            font-size: 10px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            background: #f0f8ff;
+        }
+
+        /* Estilo específico para remover bordas da tabela de componentes curriculares */
+        .componentes-curriculares td,
+        .componentes-curriculares th {
+            border: none !important;
+        }
+        
+        .componentes-curriculares .bold {
+            font-weight: bold;
+            background-color: #f8f9fa;
+            padding-left: 8px;
+        }
+
+        /* Estilo específico para bordas pontilhadas na tabela de componentes curriculares */
+        .componentes-curriculares td,
+        .componentes-curriculares th {
+            border: 1px dotted #999 !important;
+        }
+        
+        .componentes-curriculares .bold {
+            font-weight: bold;
+            background-color: #f8f9fa;
+            padding-left: 8px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .no-print {
+            display: block;
+        }
+
+        .small-text {
+            font-size: 8px;
+        }
+
+        .center {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="images/gdf.png" class="logo" alt="Logo GDF">
+        <div class="header-text">
+            <h3>GDF - SECRETARIA DE ESTADO DE EDUCAÇÃO DO DISTRITO FEDERAL</h3>
+            <h3>CENTRO DE ENSINO FUNDAMENTAL 411 DE SAMAMBAIA</h3>
+            <p>SETOR EDUCACIONAL SUL LOTE 05 Fone/Fax:Planalto-Planaltina/DF CEP:(61)3901-1647</p>
+        </div>
+    </div>
+
+    <h2 class="titulo-principal">HISTÓRICO ESCOLAR DO ENSINO FUNDAMENTAL - ANOS* / SÉRIES FINAIS</h2>
+    
+    <div class="subtitle">
+        ATO DE CREDENCIAMENTO: PORTARIA Nº 204 DE 15/11/2004 DODF/DF SEE-DF<br>
+        RECONHECIMENTO: RESOLUÇÃO Nº 1 DE 04/04 OBSERVÂNCIA ÀS DISPOSIÇÕES LEGAIS Nº 9394/1996<br>
+        AUTORIZAÇÃO: RESOLUÇÃO Nº 1 DE 04/04 OBSERVÂNCIA ÀS DISPOSIÇÕES LEGAIS Nº 9394/1996
+    </div>
+
+    <form id="historico-form">
+        <!-- Dados do Aluno -->
+        <table>
+            <tr>
+                <td class="bold" width="15%">MATRÍCULA:</td>
+                <td width="20%"><input type="text" id="matricula"></td>
+                <td class="bold" width="10%">DT. NASC.:</td>
+                <td width="15%"><input type="text" id="dt_nasc"></td>
+                <td class="bold" width="10%">SEXO:</td>
+                <td width="10%"><input type="text" id="sexo"></td>
+            </tr>
+            <tr>
+                <td class="bold">NOME:</td>
+                <td colspan="3"><input type="text" id="nome"></td>
+                <td class="bold">INEP:</td>
+                <td><input type="text" id="inep"></td>
+            </tr>
+            <tr>
+                <td class="bold">NACIONAL./NATUR.:</td>
+                <td><input type="text" id="nacionalidade"></td>
+                <td class="bold">NATURAL./IDADE/UF:</td>
+                <td><input type="text" id="naturalidade"></td>
+                <td class="bold">ANO:</td>
+                <td><input type="text" id="ano"></td>
+            </tr>
+        </table>
+
+        <!-- Certificação -->
+        <table>
+            <tr>
+                <td class="bold">CERTIFICAMOS QUE O (A) ALUNO PODERÁ MATRICULAR-SE NO(A):</td>
+            </tr>
+            <tr>
+                <td>
+                    ANO DO ENSINO FUNDAMENTAL DE 9 ANOS: <input type="text" style="width: 200px; display: inline;"><br>
+                    SÉRIE DO ENSINO FUNDAMENTAL DE 8 ANOS: <input type="text" style="width: 200px; display: inline;"><br>
+                    SÉRIE DO ENSINO MÉDIO: <input type="text" style="width: 200px; display: inline;">
+                </td>
+            </tr>
+        </table>
+
+        <!-- Componentes Curriculares SEM BORDAS -->
+        <table class="componentes-curriculares">
+            <tr>
+                <th rowspan="2">Componentes Curriculares</th>
+                <th colspan="2">CAA<br>6º/5º ANOS<br>7º/6º ANOS</th>
+                <th colspan="2">7º/6º ANOS<br>8º/7º ANOS</th>
+                <th colspan="2">8º/7º ANOS<br>9º/8º ANOS</th>
+                <th colspan="2">9º/8º ANOS<br>9º/8º ANOS</th>
+            </tr>
+            <tr>
+                <th>M/CH</th>
+                <th>F</th>
+                <th>M/CH</th>
+                <th>F</th>
+                <th>M/CH</th>
+                <th>F</th>
+                <th>M/CH</th>
+                <th>F</th>
+            </tr>
+            <tr>
+                <td class="bold">ARTE</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="bold">LÍNGUA PORTUGUESA</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="bold">LÍNGUA ESTRANGEIRA MODERNA</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="bold">PROJETO INTERDISCIPLINAR</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="bold">ARTE</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="bold">CIÊNCIAS NATURAIS</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="bold">EDUCAÇÃO FÍSICA</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="bold">GEOGRAFIA</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="bold">HISTÓRIA</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="bold">LÍNGUA PORTUGUESA</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="bold">MATEMÁTICA</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="bold">TOTAL DE DIAS LETIVOS</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="bold">TOTAL DE CARGA HORÁRIA</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="bold">TOTAL FALTAS EM HR</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="bold">FALTAS EM H/A</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td class="bold">RESULTADO FINAL</td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+        </table>
+
+        <!-- Tabela de Anos Letivos -->
+        <table class="componentes-curriculares">
+            <tr>
+                <td class="bold">ANO LETIVO</td>
+                <td class="bold">ANO / SÉRIE</td>
+                <td class="bold">INSTITUIÇÃO EDUCACIONAL</td>
+                <td class="bold">CIDADE - UF</td>
+            </tr>
+            <tr>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+                <td><input type="text"></td>
+            </tr>
+        </table>
+
+        <!-- Fases de Formação -->
+        <table>
+            <tr>
+                <td class="bold">FASES DE FORMAÇÃO DA ESCOLA CANDANGA - TURMAS DE REINTEGRAÇÃO (PARECER Nº 30/97 - CEDF)</td>
+            </tr>
+            <tr>
+                <td>
+                    <table style="width: 100%; border: none;">
+                        <tr>
+                            <td style="border: none;">I - II</td>
+                            <td style="border: none;">ANO</td>
+                            <td style="border: none;">IDADE</td>
+                            <td style="border: none;">DATA</td>
+                            <td style="border: none;">CH</td>
+                            <td style="border: none;">FALTAS</td>
+                            <td style="border: none;">RF</td>
+                            <td style="border: none;">INSTITUIÇÃO EDUCACIONAL</td>
+                            <td style="border: none;">CIDADE - UF</td>
+                        </tr>
+                        <tr>
+                            <td style="border: none;"><input type="text"></td>
+                            <td style="border: none;"><input type="text"></td>
+                            <td style="border: none;"><input type="text"></td>
+                            <td style="border: none;"><input type="text"></td>
+                            <td style="border: none;"><input type="text"></td>
+                            <td style="border: none;"><input type="text"></td>
+                            <td style="border: none;"><input type="text"></td>
+                            <td style="border: none;"><input type="text"></td>
+                            <td style="border: none;"><input type="text"></td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+        <!-- Informações Complementares -->
+        <table>
+            <tr>
+                <td class="bold">INFORMAÇÕES COMPLEMENTARES:</td>
+            </tr>
+            <tr>
+                <td style="height: 60px;"><textarea style="width: 100%; height: 100%; border: none; resize: none;"></textarea></td>
+            </tr>
+        </table>
+
+        <!-- Convenções e Legendas -->
+        <table>
+            <tr>
+                <td class="small-text">
+                    <strong>CONVENÇÕES E LEGENDAS:</strong><br>
+                    CAA: Ciclos de Aprendizagem; M/CH: Média; Conceito ou Nota; CH: Carga Horária;<br>
+                    F: Faltas; AP: Aprovado; RP: Reprovado; CS: Cursando; TR: Transferido; AB: Abandono; RF: Resultado Final; TR: Turmas de Reintegração;
+                </td>
+            </tr>
+        </table>
+
+        <!-- Data e Assinaturas -->
+        <table>
+            <tr>
+                <td style="width: 30%;">DATA: <input type="text" style="width: 150px; display: inline;"></td>
+                <td style="width: 35%; text-align: center;">_________________________________<br>SECRETÁRIO(A)</td>
+                <td style="width: 35%; text-align: center;">_________________________________<br>DIRETOR(A)</td>
+            </tr>
+        </table>
+
+        <div class="btn-group no-print">
+            <button type="button" class="btn btn-primary" onclick="window.print()">
+                <i class="fas fa-print"></i> Imprimir
+            </button>
+            <button type="button" class="btn btn-success" onclick="salvarDados()">
+                <i class="fas fa-save"></i> Salvar
+            </button>
+        </div>
+    </form>
+
+    <script>
+        function salvarDados() {
+            alert('Dados salvos com sucesso!');
+        }
+    </script>
+</body>
+</html>
