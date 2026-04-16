@@ -9,20 +9,22 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
-            --primary-color: #2563eb;
-            --primary-dark: #1d4ed8;
-            --secondary-color: #64748b;
-            --accent-color: #f59e0b;
-            --success-color: #10b981;
-            --danger-color: #ef4444;
-            --background-color: #f8fafc;
-            --surface-color: #ffffff;
-            --text-primary: #1e293b;
-            --text-secondary: #64748b;
-            --border-color: #e2e8f0;
-            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #64748b;
+            --accent: #0ea5e9;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(255, 255, 255, 0.2);
         }
 
         * {
@@ -33,26 +35,13 @@
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #0f172a;
+            color: var(--text-main);
             min-height: 100vh;
-            color: var(--text-primary);
-            position: relative;
             overflow-x: hidden;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url('images/Fundo.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            opacity: 0.1;
-            z-index: -1;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.15) 0px, transparent 50%);
         }
 
         .floating-shapes {
@@ -62,98 +51,71 @@
             width: 100%;
             height: 100%;
             pointer-events: none;
-            z-index: 0;
+            z-index: 1;
         }
 
         .shape {
             position: absolute;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            animation: float 6s ease-in-out infinite;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(14, 165, 233, 0.1));
+            border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%;
+            animation: morph 15s ease-in-out infinite alternate;
         }
 
-        .shape:nth-child(1) {
-            width: 80px;
-            height: 80px;
-            top: 20%;
-            left: 10%;
-            animation-delay: 0s;
+        @keyframes morph {
+            0% { border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%; transform: translate(0, 0) rotate(0deg); }
+            100% { border-radius: 63% 37% 37% 63% / 56% 59% 41% 44%; transform: translate(100px, 50px) rotate(180deg); }
         }
 
-        .shape:nth-child(2) {
-            width: 120px;
-            height: 120px;
-            top: 60%;
-            right: 10%;
-            animation-delay: 2s;
-        }
-
-        .shape:nth-child(3) {
-            width: 60px;
-            height: 60px;
-            bottom: 20%;
-            left: 20%;
-            animation-delay: 4s;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(180deg); }
-        }
+        .shape:nth-child(1) { width: 400px; height: 400px; top: -100px; left: -100px; }
+        .shape:nth-child(2) { width: 300px; height: 300px; bottom: -50px; right: -50px; animation-delay: -5s; }
+        .shape:nth-child(3) { width: 200px; height: 200px; top: 40%; right: 20%; animation-delay: -10s; }
 
         .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 2rem;
             position: relative;
-            z-index: 1;
+            z-index: 2;
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0;
         }
 
         .main-card {
-            background: rgba(255, 255, 255, 0.95);
+            background: var(--glass-bg);
             backdrop-filter: blur(20px);
-            border-radius: 24px;
+            border-radius: 32px;
             box-shadow: var(--shadow-lg);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid var(--glass-border);
             overflow: hidden;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .header {
-            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            background: linear-gradient(135deg, var(--primary), var(--accent));
             color: white;
-            padding: 2rem;
+            padding: 3rem 2rem;
             text-align: center;
             position: relative;
         }
 
-        .header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
-            opacity: 0.1;
-        }
-
         .header h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
+            font-size: 2.25rem;
+            font-weight: 800;
             margin-bottom: 0.5rem;
-            position: relative;
-            z-index: 1;
+            letter-spacing: -0.025em;
         }
 
         .header p {
             font-size: 1.1rem;
             opacity: 0.9;
-            position: relative;
-            z-index: 1;
+            font-weight: 500;
         }
 
         .form-content {
-            padding: 2rem;
+            padding: 3rem;
         }
 
         .form-grid {
@@ -166,98 +128,118 @@
         .form-group {
             display: flex;
             flex-direction: column;
+            gap: 0.5rem;
         }
 
         .form-group label {
             font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 0.5rem;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            color: var(--text-main);
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
+        .form-group label i {
+            color: var(--primary);
+        }
+
+        input, select, textarea {
             width: 100%;
-            padding: 12px 16px;
-            border: 2px solid var(--border-color);
-            border-radius: 8px;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 14px;
             font-size: 1rem;
-            transition: all 0.3s ease;
-            background: var(--surface-color);
-            color: var(--text-primary);
-            resize: vertical;
-            min-height: 80px;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            background: white;
+            color: var(--text-main);
         }
 
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
+        input:focus, select:focus, textarea:focus {
             outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-            transform: translateY(-1px);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        .dynamic-field-group {
+            background: rgba(248, 250, 252, 0.8);
+            padding: 2rem;
+            border-radius: 24px;
+            margin-bottom: 1.5rem;
+            border: 2px solid var(--border);
+        }
+
+        .dynamic-field-group h4 {
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
         }
 
         .button-group {
             display: flex;
             gap: 1rem;
             justify-content: center;
+            margin-top: 3rem;
             flex-wrap: wrap;
-            margin-top: 2rem;
         }
 
         .btn {
-            padding: 0.875rem 2rem;
+            padding: 1rem 2rem;
             border: none;
-            border-radius: 12px;
+            border-radius: 16px;
             font-size: 1rem;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            font-family: inherit;
-            min-width: 140px;
-            justify-content: center;
+            gap: 0.75rem;
+            text-decoration: none;
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            background: var(--primary);
             color: white;
-            box-shadow: var(--shadow-md);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
+            background: var(--primary-hover);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
         }
 
         .btn-success {
-            background: linear-gradient(135deg, var(--success-color), #059669);
+            background: var(--success);
             color: white;
-            box-shadow: var(--shadow-md);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
         }
 
         .btn-success:hover {
             transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
+            filter: brightness(1.1);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
         }
 
         .btn-danger {
-            background: linear-gradient(135deg, var(--danger-color), #dc2626);
+            background: var(--danger);
             color: white;
-            box-shadow: var(--shadow-md);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
         }
 
         .btn-danger:hover {
             transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
+            filter: brightness(1.1);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
         }
 
         .hidden {
@@ -267,209 +249,33 @@
         #resultado {
             margin-top: 2rem;
             padding: 2rem;
-            background: var(--background-color);
-            border-radius: 16px;
-            border: 1px solid var(--border-color);
+            background: #f8fafc;
+            border-radius: 24px;
+            border: 2px solid var(--border);
         }
 
         #declaracao-content {
-            background: var(--surface-color);
-            padding: 30px;
-            border-radius: 15px;
-            margin-top: 20px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-            border: 1px solid rgba(37, 99, 235, 0.1);
-        }
-
-        #declaracao-content h2 {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--primary-dark);
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        #declaracao-content p {
-            margin: 10px 0;
-            line-height: 1.6;
-            color: var(--text-primary);
-        }
-
-        #declaracao-content strong {
-            color: var(--primary-dark);
-        }
-
-        .year-fields-container {
-            margin-top: 1rem;
-        }
-
-        .dynamic-field-group {
-            background: #f8f9fa;
-            padding: 1rem;
-            border-radius: 8px;
-            margin-bottom: 1rem;
-            border: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .dynamic-field-group h4 {
-            color: var(--primary-dark);
-            margin-bottom: 0;
-            font-size: 1.1rem;
-        }
-
-        .dynamic-field-group .field-wrapper {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .dynamic-field-group label {
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 0.5rem;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .dynamic-field-group select,
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px 16px;
-            border: 2px solid var(--border-color);
-            border-radius: 8px;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            background: var(--surface-color);
-            color: var(--text-primary);
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            min-height: 48px;
-            box-sizing: border-box;
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 80px;
-        }
-
-        .dynamic-field-group select:focus,
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-            transform: translateY(-1px);
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
         }
 
         @media print {
-            body {
-                background: white;
-                margin: 0;
-                padding: 0;
-            }
-            
-            .floating-shapes,
-            .button-group,
-            .no-print,
-            .dynamic-field-group,
-            .year-fields-container,
-            .form-content,
-            .header {
-                display: none !important;
-            }
-            
-            .container {
-                background: white;
-                box-shadow: none;
-                border: none;
-                margin: 0;
-                padding: 0;
-                max-width: none;
-            }
-            
-            .main-card {
-                background: white !important;
-                box-shadow: none !important;
-                border: none !important;
-                border-radius: 0 !important;
-            }
-            
-            @page {
-                size: A4;
-                margin: 20mm;
-            }
-            
-            #resultado {
-                margin: 0 !important;
-                padding: 0 !important;
-                background: white !important;
-                border: none !important;
-                border-radius: 0 !important;
-            }
-            
-            #declaracao-content {
-                background: white !important;
-                position: relative;
-                box-shadow: none !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                font-family: 'Times New Roman', serif;
-                font-size: 12pt;
-                line-height: 1.5;
-                max-width: none;
-                color: black !important;
-                border: none !important;
-                border-radius: 0 !important;
-            }
-            
-            #declaracao-content::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                background: url('images/logomarca.png') no-repeat center center;
-                background-size: 300px;
-                opacity: 0.1;
-                z-index: -1;
-            }
-            
-            #declaracao-content h2 {
-                font-size: 14pt;
-                margin-bottom: 1.5rem;
-                color: black !important;
-                font-weight: bold !important;
-                text-align: center;
-            }
-            
-            #declaracao-content p {
-                margin-bottom: 0.8rem;
-                font-size: 12pt;
-                color: black !important;
-                line-height: 1.5;
-            }
-            
-            #declaracao-content strong {
-                color: black !important;
-                font-weight: bold !important;
-            }
-            
-            #declaracao-content span {
-                color: black !important;
-                font-weight: normal !important;
-            }
-            
-            #declaracao-content * {
-                color: black !important;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
+            body { background: white !important; background-image: none !important; }
+            .floating-shapes, .button-group, .no-print, .main-card > .header, .form-content { display: none !important; }
+            .container { margin: 0; padding: 0; max-width: none; }
+            .main-card { background: white !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; }
+            #resultado { margin: 0 !important; padding: 0 !important; border: none !important; background: white !important; }
+            #declaracao-content { box-shadow: none !important; padding: 0 !important; }
+            @page { size: A4; margin: 20mm; }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .form-content { padding: 1.5rem; }
+            .field-row { grid-template-columns: 1fr; }
+            .btn { width: 100%; justify-content: center; }
         }
     </style>
 </head>
@@ -483,7 +289,7 @@
     <div class="container">
         <div class="main-card">
             <div class="header">
-                <h1><i class="fas fa-file-alt"></i> Declaração CODHAB</h1>
+                <h1><i class="fas fa-home"></i> Declaração CODHAB</h1>
                 <p class="no-print">Preencha os dados abaixo para gerar a declaração</p>
             </div>
 
@@ -501,8 +307,8 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="cidade_estado"><i class="fas fa-map-marker-alt"></i> Cidade/Estado:</label>
-                            <input type="text" id="cidade_estado" name="cidade_estado" required>
+                            <label for="cidade_estado"><i class="fas fa-map-marker-alt"></i> Naturalidade (Cidade/UF):</label>
+                            <input type="text" id="cidade_estado" name="cidade_estado" placeholder="Ex: Brasília/DF" required>
                         </div>
 
                         <div class="form-group">
@@ -512,21 +318,21 @@
 
                         <div class="form-group">
                             <label for="nome_pai"><i class="fas fa-male"></i> Nome do Pai:</label>
-                            <input type="text" id="nome_pai" name="nome_pai" required>
+                            <input type="text" id="nome_pai" name="nome_pai">
                         </div>
 
                         <div class="form-group">
-                            <label for="endereco"><i class="fas fa-home"></i> Endereço:</label>
+                            <label for="endereco"><i class="fas fa-location-arrow"></i> Endereço:</label>
                             <input type="text" id="endereco" name="endereco" required>
                         </div>
 
                         <div class="form-group">
-                            <label for="data_matricula"><i class="fas fa-calendar-check"></i> Data de Matrícula:</label>
+                            <label for="data_matricula"><i class="fas fa-calendar-check"></i> Data da Matrícula:</label>
                             <input type="date" id="data_matricula" name="data_matricula" required>
                         </div>
 
                         <div class="form-group">
-                            <label for="anos_cursados"><i class="fas fa-graduation-cap"></i> Anos Cursados:</label>
+                            <label for="anos_cursados"><i class="fas fa-layer-group"></i> Quantos anos cursados?</label>
                             <select id="anos_cursados" name="anos_cursados" onchange="showYearFields()" required>
                                 <option value="">Selecione</option>
                                 <option value="1">1 ano</option>
@@ -537,20 +343,23 @@
                                 <option value="6">6 anos</option>
                                 <option value="7">7 anos</option>
                                 <option value="8">8 anos</option>
+                                <option value="9">9 anos</option>
                             </select>
                         </div>
                     </div>
 
-                    <div id="year-fields" class="year-fields-container hidden"></div>
+                    <div id="year-fields" class="year-fields-container hidden">
+                        <!-- Campos dinâmicos serão inseridos aqui -->
+                    </div>
 
-                    <div class="form-group">
-                        <label for="observacoes"><i class="fas fa-comment"></i> Observações (opcional):</label>
-                        <textarea id="observacoes" name="observacoes" rows="3" placeholder="Digite observações adicionais, se necessário..."></textarea>
+                    <div class="form-group" style="margin-top: 1.5rem;">
+                        <label for="observacoes"><i class="fas fa-comment-alt"></i> Observações:</label>
+                        <textarea id="observacoes" name="observacoes" placeholder="Adicione observações se necessário..."></textarea>
                     </div>
 
                     <div class="button-group">
                         <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-file-text"></i> Gerar Declaração
+                            <i class="fas fa-file-alt"></i> Gerar Declaração
                         </button>
                         <button type="button" class="btn btn-success" onclick="imprimir()">
                             <i class="fas fa-print"></i> Imprimir
@@ -558,41 +367,58 @@
                         <button type="button" class="btn btn-danger" onclick="gerarPDF()">
                             <i class="fas fa-file-pdf"></i> Gerar PDF
                         </button>
-                        <button type="button" class="btn btn-secondary" onclick="window.close()">
+                        <button type="button" class="btn" style="background: var(--secondary); color: white;" onclick="window.close()">
                             <i class="fas fa-arrow-left"></i> Voltar
                         </button>
                     </div>
+
+                    <div id="resultado" class="hidden">
+                        <div id="declaracao-content">
+                            <!-- Cabeçalho para Impressão -->
+                            <div style="text-align: center; margin-bottom: 20px;">
+                                <p>GOVERNO DO DISTRITO FEDERAL</p>
+                                <p>SECRETARIA DE ESTADO DE EDUCAÇÃO</p>
+                                <p>COORDENAÇÃO REGIONAL DE ENSINO DE SAMAMBAIA</p>
+                                <p><strong>CENTRO DE ENSINO FUNDAMENTAL 411 DE SAMAMBAIA</strong></p>
+                            </div>
+
+                            <h2 style="text-align: center; margin: 30px 0;">DECLARAÇÃO</h2>
+
+                            <p style="text-align: justify; line-height: 1.8;">
+                                Declaramos, para fins de comprovação junto à <strong>CODHAB/DF</strong>, que o(a) aluno(a) 
+                                <strong><span id="output-nome-aluno"></span></strong>, nascido(a) em 
+                                <span id="output-data-nascimento"></span>, natural de 
+                                <span id="output-cidade-estado"></span>, filho(a) de 
+                                <span id="output-nome-mae"></span> e 
+                                <span id="output-nome-pai"></span>, residente no endereço 
+                                <span id="output-endereco"></span>, encontra-se devidamente matriculado(a) nesta Instituição de Ensino 
+                                desde <span id="output-data-matricula"></span>, tendo cursado nesta Unidade Escolar os seguintes anos:
+                            </p>
+
+                            <div id="output-ano-cursado" style="margin: 20px 0; padding-left: 30px; line-height: 1.6;">
+                                <!-- Anos cursados serão inseridos aqui -->
+                            </div>
+
+                            <div id="observacoes-section" style="margin-top: 20px;">
+                                <!-- Observações serão inseridas aqui -->
+                            </div>
+
+                            <p style="text-align: justify; margin-top: 30px;">
+                                Por ser verdade, firmamos a presente declaração.
+                            </p>
+
+                            <p style="text-align: right; margin-top: 50px;">
+                                Samambaia - DF, <span id="data-atual"></span>
+                            </p>
+
+                            <div style="text-align: center; margin-top: 80px;">
+                                <div style="border-top: 1px solid black; width: 300px; margin: 0 auto;"></div>
+                                <p>Secretaria Escolar</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </form>
-
-            <div id="resultado" class="hidden">
-                <div id="declaracao-content">
-                    <p style="text-align: center;">GOVERNO DO DISTRITO FEDERAL</p>
-                    <p style="text-align: center;">SECRETARIA DE ESTADO DE EDUCAÇÃO</p>
-                    <p style="text-align: center;">COORDENAÇÃO REGIONAL DE ENSINO DE SAMAMBAIA</p>
-                    <p style="text-align: center;">CENTRO DE ENSINO FUNDAMENTAL 411 DE SAMAMBAIA</p>
-                    <p style="text-align: center;">TEL.: 3318-2454</p><br><br><br>
-                    <strong><p style="text-align: center;">DECLARAÇÃO TEMPO DE ESCOLARIDADE</p></strong><br><br><br>
-                    <p style="text-align: justify;">Declaro para os devidos fins que <strong><span id="output-nome-aluno"></span></strong>, nascido(a) em <strong><span id="output-data-nascimento"></span></strong>, natural de <strong><span id="output-cidade-estado"></span></strong>, filho(a) de <strong><span id="output-nome-mae"></span></strong> e <strong><span id="output-nome-pai"></span></strong>, residente em <strong><span id="output-endereco"></span></strong>, esteve matriculado(a) nesta Instituição de Ensino em <strong><span id="output-data-matricula"></span></strong>.</p>
-                    
-                    <p style="text-align: justify;"><strong>Anos cursados:</strong></p>
-                    <p style="text-align: justify;"><span id="output-ano-cursado"></span></p>
-                    
-                    <p style="text-align: justify;">Declaro ainda que o(a) referido(a) aluno(a) encontra-se em situação regular perante esta Instituição.</p>
-                    
-                    <div id="observacoes-section" style="margin-top: 20px;">
-                        <!-- Observações serão inseridas aqui via JavaScript -->
-                    </div>
-                    
-                    <br><br><br><br>
-                    <p style="text-align: right;">Samambaia - DF, <span id="data-atual"></span></p><br>
-                    <div style="text-align: center; margin-top: 50px;">
-                        ________________________________
-                        <br>
-                        <span>Secretário(a) Escolar</span>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 
@@ -667,6 +493,10 @@
                     nivelWrapper.appendChild(nivelSelect);
                     fieldGroup.appendChild(nivelWrapper);
 
+                    // Row for Etapa and Status
+                    const rowDiv = document.createElement('div');
+                    rowDiv.className = 'field-row';
+
                     // Wrapper para Série/Etapa
                     const etapaWrapper = document.createElement('div');
                     etapaWrapper.className = 'field-wrapper';
@@ -685,7 +515,34 @@
 
                     etapaWrapper.appendChild(etapaLabel);
                     etapaWrapper.appendChild(etapaSelect);
-                    fieldGroup.appendChild(etapaWrapper);
+                    rowDiv.appendChild(etapaWrapper);
+
+                    // Wrapper para Status (Aprovado, Reprovado, etc)
+                    const statusWrapper = document.createElement('div');
+                    statusWrapper.className = 'field-wrapper';
+                    
+                    const statusLabel = document.createElement('label');
+                    statusLabel.innerHTML = `<i class="fas fa-check-circle"></i> Status ${i}:`;
+                    const statusSelect = document.createElement('select');
+                    statusSelect.setAttribute('id', `status_${i}`);
+                    statusSelect.setAttribute('name', `status_${i}`);
+                    statusSelect.required = true;
+
+                    statusSelect.innerHTML = `
+                        <option value="">Selecione o Status</option>
+                        <option value="Aprovado">Aprovado</option>
+                        <option value="Reprovado">Reprovado</option>
+                        <option value="Apto">Apto</option>
+                        <option value="Não Apto">Não Apto</option>
+                        <option value="Abandono">Abandono</option>
+                        <option value="Desistente">Desistente</option>
+                    `;
+
+                    statusWrapper.appendChild(statusLabel);
+                    statusWrapper.appendChild(statusSelect);
+                    rowDiv.appendChild(statusWrapper);
+
+                    fieldGroup.appendChild(rowDiv);
 
                     // Adicionar grupo ao container
                     yearFieldsContainer.appendChild(fieldGroup);
@@ -744,8 +601,9 @@
                 const ano = document.getElementById(`ano_${i}`).value;
                 const nivelEducacional = document.getElementById(`nivel_educacional_${i}`).value;
                 const etapa = document.getElementById(`etapa_${i}`).value;
+                const status = document.getElementById(`status_${i}`).value;
 
-                outputAnoCursado += `${ano} - ${nivelEducacional} (${etapa})<br>`;
+                outputAnoCursado += `${ano} - ${nivelEducacional} (${etapa}) - <strong>${status}</strong><br>`;
             }
 
             const dataEmissao = new Date().toLocaleDateString('pt-BR');

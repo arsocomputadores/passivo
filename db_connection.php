@@ -1,5 +1,5 @@
 <?php
-$servername = "passivo-mysql-1";
+$servername = "mysql";
 $username = "dbuser";
 $password = "dbpassivo";
 $dbname = "passivo";

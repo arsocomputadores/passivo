@@ -5,386 +5,451 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DEPROV - Declaração Provisória</title>
     <style>
-        @media print {
-            body { 
-                margin: 0;
-                padding: 0;
-                width: 210mm;
-                height: 297mm;
-                font-size: 11px;
-            }
-            @page {
-                size: A4;
-                margin: 10mm;
-            }
-            .no-print, .button-container {
-                display: none !important;
-            }
-            .print-preview {
-                font-size: 11px;
-            }
-            
-            .print-preview input, 
-            .print-preview select {
-                border: none !important;
-                background: transparent !important;
-                font-weight: bold;
-                color: #000 !important;
-                outline: none !important;
-                -webkit-appearance: none;
-                -moz-appearance: none;
-                appearance: none;
-                pointer-events: none; /* Impede edição na prévia */
-            }
-            
-            .print-preview .declaracao-section {
-                display: none !important;
-            }
-            
-            .print-preview .form-section {
-                display: block !important;
-                max-width: 210mm;
-                margin: 0 auto;
-                padding: 15px;
-                background: white;
-                box-shadow: 0 0 10px rgba(0,0,0,0.1);
-            }
-            input, select {
-                border: none !important;
-                background: transparent !important;
-                font-weight: bold;
-                color: #000 !important;
-                outline: none !important;
-                -webkit-appearance: none;
-                -moz-appearance: none;
-                appearance: none;
-            }
-            input:focus, select:focus {
-                outline: none !important;
-                background: transparent !important;
-            }
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #64748b;
+            --accent: #0ea5e9;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            font-family: Arial, sans-serif;
-            max-width: 210mm;
-            margin: 20px auto;
-            padding: 15px;
-            font-size: 11px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f172a;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.15) 0px, transparent 50%);
+        }
+
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .shape {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(14, 165, 233, 0.1));
+            border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%;
+            animation: morph 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes morph {
+            0% { border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%; transform: translate(0, 0) rotate(0deg); }
+            100% { border-radius: 63% 37% 37% 63% / 56% 59% 41% 44%; transform: translate(100px, 50px) rotate(180deg); }
+        }
+
+        .shape:nth-child(1) { width: 400px; height: 400px; top: -100px; left: -100px; }
+        .shape:nth-child(2) { width: 300px; height: 300px; bottom: -50px; right: -50px; animation-delay: -5s; }
+        .shape:nth-child(3) { width: 200px; height: 200px; top: 40%; right: 20%; animation-delay: -10s; }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0;
+        }
+
+        .main-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--glass-border);
+            overflow: hidden;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.025em;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .form-content {
+            padding: 3rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 0.875rem;
             display: flex;
             align-items: center;
-            margin-bottom: 8px;
-            justify-content: center;
-            text-align: center;
+            gap: 0.5rem;
         }
 
-        .logo {
-            width: 70px;
-            height: 90px;
-            margin-right: 15px;
+        .form-group label i {
+            color: var(--primary);
         }
 
-        .titulo-principal {
-            text-align: center;
-            margin: 10px 0;
-            font-size: 1.2em;
-            font-weight: bold;
-        }
-
-        table {
+        input, select, textarea {
             width: 100%;
-            border-collapse: collapse;
-            margin: 5px 0;
-        }
-
-        td, th {
-            border: 1px solid #000;
-            padding: 3px;
-            vertical-align: top;
-            font-size: 12px;
-        }
-
-        .bold { font-weight: bold; }
-
-        .assinatura {
-            margin-top: 20px;
-            text-align: right;
-            padding-right: 100px;
-        }
-
-        input, select {
-            width: 100%;
-            border: none;
-            background: transparent;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            font-size: 1rem;
             font-family: inherit;
-            padding: 4px;
-        }
-
-        input:focus, select:focus {
-            outline: none;
-            background: #f0f8ff;
-        }
-
-        .button-container {
-            display: flex;
-            gap: 10px;
-            margin: 20px 0;
-        }
-
-        .action-button {
-            background: #4CAF50;
-            color: white;
-            padding: 12px 24px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
-            transition: background-color 0.3s;
-        }
-
-        .action-button.blue {
-            background: #3498db;
-        }
-
-        .action-button.red {
-            background: #e74c3c;
-        }
-
-        .action-button:hover {
-            opacity: 0.9;
-        }
-
-        .declaracao-section {
-            display: none;
-            margin-top: 30px;
-            padding: 20px;
-            border: 2px solid #000;
+            transition: all 0.2s ease;
             background: white;
+            color: var(--text-main);
         }
 
-        .declaracao-section.show {
-            display: block;
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
         }
 
-        .declaracao-text {
-            text-align: justify;
-            line-height: 1.6;
-            margin: 20px 0;
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: var(--primary-hover);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #resultado {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: #f8fafc;
+            border-radius: 24px;
+            border: 2px solid var(--border);
+        }
+
+        #declaracao-content {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        @media print {
+            body { background: white !important; background-image: none !important; }
+            .floating-shapes, .button-group, .no-print, .main-card > .header, .form-content { display: none !important; }
+            .container { margin: 0; padding: 0; max-width: none; }
+            .main-card { background: white !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; }
+            #resultado { margin: 0 !important; padding: 0 !important; border: none !important; background: white !important; }
+            #declaracao-content { box-shadow: none !important; padding: 0 !important; }
+            @page { size: A4; margin: 20mm; }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .form-content { padding: 1.5rem; }
+            .btn { width: 100%; justify-content: center; }
         }
     </style>
 </head>
 <body>
-    <!-- SEÇÃO DO FORMULÁRIO -->
-    <div class="form-section">
-        <div class="header">
-            <img src="images/gdf.png" class="logo" alt="Logo GDF">
-            <div>
-                <h3>GDF - SECRETARIA DE ESTADO DE EDUCAÇÃO DO DISTRITO FEDERAL</h3>
-                <h3>Centro de Ensino Fundamental 411 de Samambaia</h3>
-            </div>
-        </div>
-
-        <h2 class="titulo-principal">DECLARAÇÃO PROVISÓRIA PARA TRANSFERÊNCIA DO ALUNO - DEPROV</h2>
-
-        <table>
-            <tr><th colspan="2">DADOS DA INSTITUIÇÃO:</th></tr>
-            <tr>
-                <td width="50%">
-                    <span class="bold">Instituição Educacional: <input type="text" id="instituicao" value="Centro de Ensino Fundamental 411 de Samambaia" style="width: 40%;"></span><br>
-                    <span class="bold">Portaria: <input type="text" id="portaria" value="Nº 003 de 12/01/2004" style="width: 40%;"></span><br>
-                    <span class="bold">Endereço: <input type="text" id="endereco" value="QN 411 Área Especial 1 - Samambaia - DF" style="width: 40%;"></span><br>
-                    <span class="bold">Bairro: <input type="text" id="bairro" value="Samambaia Norte - DF - CEP: 72321-549" style="width: 40%;"></span><br>
-                    <span class="bold">Telefone: <input type="text" id="telefone" value="(61) 3318-2454" style="width: 40%;"></span>
-                </td>
-            </tr>
-        </table>
-
-        <table>
-            <tr>
-                <th align="left">Dados do aluno(a):</th>
-                <th align="left">Código do(a) aluno(a):</th>
-            </tr>
-            <tr>
-                <td>Nome do(a) aluno(a): <input type="text" id="nome_aluno" onchange="updateDeclaracao()"></td>
-                <td>Matrícula/Código: <input type="text" id="matricula" onchange="updateDeclaracao()"></td>
-            </tr>
-            <tr>
-                <td>Data de Nascimento: <input type="date" id="data_nascimento" onchange="updateDeclaracao()"></td>
-                <td>Sexo: 
-                    <select id="sexo" onchange="updateDeclaracao()">
-                        <option value=""></option>
-                        <option value="M">Masculino</option>
-                        <option value="F">Feminino</option>
-                        <option value="NB">Não-binário</option>
-                        <option value="O">Outro</option>
-                        <option value="NI">Prefiro não informar</option>
-                    </select>
-                </td>
-            </tr>
-            <tr>
-                <td>Nacionalidade: <input type="text" id="nacionalidade" onchange="updateDeclaracao()"></td>
-                <td>Naturalidade: <input type="text" id="naturalidade" onchange="updateDeclaracao()"></td>
-            </tr>
-            <tr>
-                <td>Filiação 1: <input type="text" id="filiacao1" onchange="updateDeclaracao()"></td>
-                <td>Filiação 2: <input type="text" id="filiacao2" onchange="updateDeclaracao()"></td>
-            </tr>
-        </table>
-
-        <table>
-            <tr><th colspan="2">DADOS DO CURSO:</th></tr>
-            <tr>
-                <td>
-                    Modalidade de Ensino: <br>
-                    <select id="modalidade" onchange="updateSeries(); updateDeclaracao()">
-                        <option value="">Selecione</option>
-                        <option value="EF8">Ensino Fundamental - 08 anos</option>
-                        <option value="EF9">Ensino Fundamental - 09 anos</option>
-                        <option value="EJA">Ensino Médio - EJA</option>
-                    </select><br>
-                    Série: <select id="serie" onchange="updateDeclaracao()"><option value="">Selecione a Modalidade</option></select><br>
-                    Turma: 
-                    <select id="turma" onchange="updateDeclaracao()">
-                        <option value="">Selecione</option>
-                        <option value="A">A</option>
-                        <option value="B">B</option>
-                        <option value="C">C</option>
-                        <option value="D">D</option>
-                        <option value="E">E</option>
-                        <option value="F">F</option>
-                        <option value="G">G</option>
-                        <option value="H">H</option>
-                        <option value="I">I</option>
-                        <option value="J">J</option>
-                    </select>
-                    Turno:
-                    <select id="turno" onchange="updateDeclaracao()">
-                        <option value=""></option>
-                        <option>Matutino</option>
-                        <option>Vespertino</option>
-                        <option>Noturno</option>
-                    </select>    
-                    Período Letivo: 
-                    <select id="periodo_letivo" onchange="updateDeclaracao()">
-                        <option value=""></option>
-                    </select>
-                </td>
-            </tr>
-        </table>
-
-        <table>
-            <tr><th>Dados Complementares:</th></tr>
-            <tr><td>Situação: 
-                <select id="situacao" onchange="updateDeclaracao()">
-                    <option>Novo</option>
-                    <option>Transferido</option>
-                    <option>Repetente</option>
-                    <option>Desistente</option>
-                    <option>Outros</option>
-                </select>
-            </td></tr>
-        </table>
-
-        <table>
-            <tr><th colspan="2">DADOS PARA TRANSFERÊNCIA:</th></tr>
-            <tr>
-                <td colspan="2">
-                    O(A) aluno(a) deverá ser matriculado(a) no(a): <br>
-                    Etapa: 
-                    <select id="etapa_transferencia" onchange="updateDeclaracao()">
-                        <option value=""></option>
-                        <option value="EJA">3º Segmento - 1ª Etapa</option>
-                        <option value="EJA">3º Segmento - 2ª Etapa</option>
-                        <option value="EJA">3º Segmento - 3ª Etapa</option>
-                    </select><br>
-                    Série/Ano:
-                    <select id="serie_transferencia" onchange="updateDeclaracao()">
-                        <option value=""></option>
-                        <option value="EF8">5ª Série</option>
-                        <option value="EF8">6ª Série</option>
-                        <option value="EF8">7ª Série</option>
-                        <option value="EF8">8ª Série</option>
-                        <option value="EF9">6º Ano</option>
-                        <option value="EF9">7º Ano</option>
-                        <option value="EF9">8º Ano</option>
-                        <option value="EF9">9º Ano</option>
-                    </select>
-                </td>
-            </tr>
-        </table>
-
-        <table>
-            <tr><th>INFORMAÇÕES COMPLEMENTARES:</th></tr>
-            <tr><td><input type="text" id="informacoes_complementares" onchange="updateDeclaracao()"></td></tr>
-        </table>
-
-        <div class="assinatura">
-            <p>Em: <input type="date" id="data_emissao" style="width: 150px;" onchange="updateDeclaracao()"></p>
-            <div style="text-align: center; margin-top: 20px;">
-                ________________________________
-                <br>
-                <span>Assinatura Diretor(a)</span>
-            </div>
-            <div style="text-align: center; margin-top: 20px;"><br>
-                ________________________________
-                <br>
-                <span>Assinatura Secretário(a)</span>
-            </div>
-        </div>
-
-        <div class="button-container no-print">
-            <button class="action-button blue" onclick="gerarDeclaracao()">Gerar Declaração</button>
-            <button class="action-button" onclick="window.print()">Imprimir</button>
-            <button class="action-button red" onclick="gerarPDF()">Gerar PDF</button>
-            <button class="action-button" onclick="window.close()" style="background: #6c757d;">Voltar</button>
-        </div>
+<body>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
     </div>
 
-    <!-- SEÇÃO DA DECLARAÇÃO GERADA -->
-    <div class="declaracao-section" id="declaracao">
-        <div class="header">
-            <img src="images/gdf.png" class="logo" alt="Logo GDF">
-            <div>
-                <h3>GOVERNO DO DISTRITO FEDERAL</h3>
-                <h3>SECRETARIA DE ESTADO DE EDUCAÇÃO</h3>
-                <h3>COORDENAÇÃO REGIONAL DE ENSINO DE SAMAMBAIA</h3>
-                <h3>CENTRO DE ENSINO FUNDAMENTAL 411 DE SAMAMBAIA</h3>
-                <h3>TEL.: 3318-2454</h3>
+    <div class="container">
+        <div class="main-card">
+            <div class="header">
+                <h1><i class="fas fa-file-invoice"></i> Declaração Provisória</h1>
+                <p class="no-print">Preencha os campos abaixo para gerar o DEPROV.</p>
             </div>
-        </div>
 
-        <div class="titulo-principal">DECLARAÇÃO PROVISÓRIA DE TRANSFERÊNCIA</div>
+            <form id="declaracao-form" onsubmit="event.preventDefault(); gerarDeclaracao();">
+                <div class="form-content">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nome_aluno"><i class="fas fa-user"></i> Nome do Aluno:</label>
+                            <input type="text" id="nome_aluno" name="nome_aluno" required onchange="updateDeclaracao()">
+                        </div>
 
-        <div class="declaracao-text">
-            <p>Declaramos para os devidos fins que <strong><span id="decl_nome">_________________</span></strong>, 
-            nascido(a) em <strong><span id="decl_nascimento">_________________</span></strong>, 
-            natural de <strong><span id="decl_naturalidade">_________________</span></strong>, 
-            filho(a) de <strong><span id="decl_filiacao1">_________________</span></strong> 
-            <span id="decl_filiacao2_container">e de <strong><span id="decl_filiacao2">_________________</span></strong></span>, 
-            encontra-se matriculado(a) nesta Instituição de Ensino no <strong><span id="decl_serie">_________________</span></strong>, 
-            turma <strong><span id="decl_turma">_________________</span></strong>, 
-            turno <strong><span id="decl_turno">_________________</span></strong>, 
-            no período letivo de <strong><span id="decl_periodo">_________________</span></strong>.</p>
+                        <div class="form-group">
+                            <label for="data_nascimento"><i class="fas fa-calendar-alt"></i> Data de Nascimento:</label>
+                            <input type="date" id="data_nascimento" name="data_nascimento" required onchange="updateDeclaracao()">
+                        </div>
 
-            <p>O(A) referido(a) aluno(a) está apto(a) a ser matriculado(a) no(a) 
-            <strong><span id="decl_serie_transferencia">_________________</span></strong> 
-            <span id="decl_etapa_container">da <strong><span id="decl_etapa">_________________</span></strong></span> 
-            do Ensino Fundamental.</p>
+                        <div class="form-group">
+                            <label for="filiacao1"><i class="fas fa-female"></i> Nome da Mãe:</label>
+                            <input type="text" id="filiacao1" name="filiacao1" required onchange="updateDeclaracao()">
+                        </div>
 
-            <p id="decl_informacoes_container" style="display: none;">Informações complementares: 
-            <strong><span id="decl_informacoes">_________________</span></strong></p>
+                        <div class="form-group">
+                            <label for="filiacao2"><i class="fas fa-male"></i> Nome do Pai:</label>
+                            <input type="text" id="filiacao2" name="filiacao2" onchange="updateDeclaracao()">
+                        </div>
 
-            <p>Esta declaração é válida por 30 (trinta) dias a contar da data de sua emissão, 
-            devendo ser substituída pelo Histórico Escolar.</p>
-        </div>
+                        <div class="form-group">
+                            <label for="naturalidade"><i class="fas fa-map-marker-alt"></i> Naturalidade/UF:</label>
+                            <input type="text" id="naturalidade" name="naturalidade" required onchange="updateDeclaracao()">
+                        </div>
 
-        <div class="assinatura">
-            <div>Samambaia - DF, <span id="decl_data">_________________</span></div>
-            <div style="margin-top: 40px;">_________________________________</div>
-            <div>Secretário(a) Escolar</div>
+                        <div class="form-group">
+                            <label for="periodo_letivo"><i class="fas fa-calendar-check"></i> Ano Letivo:</label>
+                            <select id="periodo_letivo" name="periodo_letivo" required onchange="updateDeclaracao()">
+                                <!-- Anos serão gerados via JS -->
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="modalidade"><i class="fas fa-graduation-cap"></i> Modalidade:</label>
+                            <select id="modalidade" name="modalidade" onchange="updateSeries(); updateDeclaracao()" required>
+                                <option value="">Selecione</option>
+                                <option value="EF8">Ensino Fundamental - 08 anos</option>
+                                <option value="EF9">Ensino Fundamental - 09 anos</option>
+                                <option value="EJA">Ensino Médio - EJA</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="serie"><i class="fas fa-list-ol"></i> Série/Etapa:</label>
+                            <select id="serie" name="serie" required onchange="updateDeclaracao()">
+                                <option value="">Selecione a Modalidade</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="turma"><i class="fas fa-users"></i> Turma:</label>
+                            <select id="turma" name="turma" required onchange="updateDeclaracao()">
+                                <option value="">Selecione</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                                <option value="E">E</option>
+                                <option value="F">F</option>
+                                <option value="G">G</option>
+                                <option value="H">H</option>
+                                <option value="I">I</option>
+                                <option value="J">J</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="turno"><i class="fas fa-clock"></i> Turno:</label>
+                            <select id="turno" name="turno" required onchange="updateDeclaracao()">
+                                <option value="">Selecione</option>
+                                <option>Matutino</option>
+                                <option>Vespertino</option>
+                                <option>Noturno</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="serie_transferencia"><i class="fas fa-share-square"></i> Apto para Série/Ano:</label>
+                            <select id="serie_transferencia" name="serie_transferencia" required onchange="updateDeclaracao()">
+                                <option value="">Selecione</option>
+                                <option value="5ª Série">5ª Série</option>
+                                <option value="6ª Série">6ª Série</option>
+                                <option value="7ª Série">7ª Série</option>
+                                <option value="8ª Série">8ª Série</option>
+                                <option value="6º Ano">6º Ano</option>
+                                <option value="7º Ano">7º Ano</option>
+                                <option value="8º Ano">8º Ano</option>
+                                <option value="9º Ano">9º Ano</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="etapa_transferencia"><i class="fas fa-step-forward"></i> Etapa (EJA):</label>
+                            <select id="etapa_transferencia" name="etapa_transferencia" onchange="updateDeclaracao()">
+                                <option value="">Nenhuma</option>
+                                <option value="3º Segmento - 1ª Etapa">3º Segmento - 1ª Etapa</option>
+                                <option value="3º Segmento - 2ª Etapa">3º Segmento - 2ª Etapa</option>
+                                <option value="3º Segmento - 3ª Etapa">3º Segmento - 3ª Etapa</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 1.5rem;">
+                        <label for="informacoes_complementares"><i class="fas fa-comment-alt"></i> Informações Complementares:</label>
+                        <textarea id="informacoes_complementares" name="informacoes_complementares" placeholder="Ex: Débito de documentos, etc." onchange="updateDeclaracao()"></textarea>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-file-alt"></i> Gerar Declaração
+                        </button>
+                        <button type="button" class="btn btn-success" onclick="window.print()">
+                            <i class="fas fa-print"></i> Imprimir
+                        </button>
+                        <button type="button" class="btn btn-danger" onclick="gerarPDF()">
+                            <i class="fas fa-file-pdf"></i> Gerar PDF
+                        </button>
+                        <button type="button" class="btn" style="background: var(--secondary); color: white;" onclick="window.close()">
+                            <i class="fas fa-arrow-left"></i> Voltar
+                        </button>
+                    </div>
+
+                    <div id="resultado" class="hidden">
+                        <div id="declaracao-content">
+                            <!-- Cabeçalho Oficial -->
+                            <div style="text-align: center; margin-bottom: 20px;">
+                                <p>GOVERNO DO DISTRITO FEDERAL</p>
+                                <p>SECRETARIA DE ESTADO DE EDUCAÇÃO</p>
+                                <p>COORDENAÇÃO REGIONAL DE ENSINO DE SAMAMBAIA</p>
+                                <p><strong>CENTRO DE ENSINO FUNDAMENTAL 411 DE SAMAMBAIA</strong></p>
+                                <p>TEL.: 3318-2454</p>
+                            </div>
+
+                            <h2 style="text-align: center; margin: 30px 0;">DECLARAÇÃO PROVISÓRIA DE TRANSFERÊNCIA</h2>
+
+                            <div class="declaracao-text">
+                                <p style="text-align: justify; line-height: 1.8;">
+                                    Declaramos para os devidos fins que <strong><span id="decl_nome">_________________</span></strong>, 
+                                    nascido(a) em <strong><span id="decl_nascimento">_________________</span></strong>, 
+                                    natural de <strong><span id="decl_naturalidade">_________________</span></strong>, 
+                                    filho(a) de <strong><span id="decl_filiacao1">_________________</span></strong> 
+                                    <span id="decl_filiacao2_container">e de <strong><span id="decl_filiacao2">_________________</span></strong></span>, 
+                                    encontra-se matriculado(a) nesta Instituição de Ensino no <strong><span id="decl_serie">_________________</span></strong>, 
+                                    turma <strong><span id="decl_turma">_________________</span></strong>, 
+                                    turno <strong><span id="decl_turno">_________________</span></strong>, 
+                                    no período letivo de <strong><span id="decl_periodo">_________________</span></strong>.
+                                </p>
+
+                                <p style="text-align: justify; line-height: 1.8;">
+                                    O(A) referido(a) aluno(a) está apto(a) a ser matriculado(a) no(a) 
+                                    <strong><span id="decl_serie_transferencia">_________________</span></strong> 
+                                    <span id="decl_etapa_container">da <strong><span id="decl_etapa">_________________</span></strong></span> 
+                                    do Ensino Fundamental.
+                                </p>
+
+                                <p id="decl_informacoes_container" style="display: none; text-align: justify; line-height: 1.8;">
+                                    Informações complementares: <strong><span id="decl_informacoes">_________________</span></strong>
+                                </p>
+
+                                <p style="text-align: justify; line-height: 1.8; margin-top: 20px;">
+                                    Esta declaração é válida por 30 (trinta) dias a contar da data de sua emissão, 
+                                    devendo ser substituída pelo Histórico Escolar definitivo.
+                                </p>
+                            </div>
+
+                            <p style="text-align: right; margin-top: 50px;">
+                                Samambaia - DF, <span id="decl_data">_________________</span>
+                            </p>
+
+                            <div style="text-align: center; margin-top: 80px; display: flex; justify-content: center;">
+                                <div>
+                                    <div style="border-top: 1px solid black; width: 300px; margin-bottom: 5px;"></div>
+                                    <p>Secretário(a) Escolar</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
         </div>
     </div>
 
