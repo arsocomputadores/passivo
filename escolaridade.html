@@ -9,20 +9,22 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
-            --primary-color: #2563eb;
-            --primary-dark: #1d4ed8;
-            --secondary-color: #64748b;
-            --accent-color: #f59e0b;
-            --success-color: #10b981;
-            --danger-color: #ef4444;
-            --background-color: #f8fafc;
-            --surface-color: #ffffff;
-            --text-primary: #1e293b;
-            --text-secondary: #64748b;
-            --border-color: #e2e8f0;
-            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #64748b;
+            --accent: #0ea5e9;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(255, 255, 255, 0.2);
         }
 
         * {
@@ -33,26 +35,13 @@
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #0f172a;
+            color: var(--text-main);
             min-height: 100vh;
-            color: var(--text-primary);
-            position: relative;
             overflow-x: hidden;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url('images/Fundo.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            opacity: 0.1;
-            z-index: -1;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.15) 0px, transparent 50%);
         }
 
         .floating-shapes {
@@ -62,98 +51,71 @@
             width: 100%;
             height: 100%;
             pointer-events: none;
-            z-index: 0;
+            z-index: 1;
         }
 
         .shape {
             position: absolute;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            animation: float 6s ease-in-out infinite;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(14, 165, 233, 0.1));
+            border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%;
+            animation: morph 15s ease-in-out infinite alternate;
         }
 
-        .shape:nth-child(1) {
-            width: 80px;
-            height: 80px;
-            top: 20%;
-            left: 10%;
-            animation-delay: 0s;
+        @keyframes morph {
+            0% { border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%; transform: translate(0, 0) rotate(0deg); }
+            100% { border-radius: 63% 37% 37% 63% / 56% 59% 41% 44%; transform: translate(100px, 50px) rotate(180deg); }
         }
 
-        .shape:nth-child(2) {
-            width: 120px;
-            height: 120px;
-            top: 60%;
-            right: 10%;
-            animation-delay: 2s;
-        }
-
-        .shape:nth-child(3) {
-            width: 60px;
-            height: 60px;
-            bottom: 20%;
-            left: 20%;
-            animation-delay: 4s;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(180deg); }
-        }
+        .shape:nth-child(1) { width: 400px; height: 400px; top: -100px; left: -100px; }
+        .shape:nth-child(2) { width: 300px; height: 300px; bottom: -50px; right: -50px; animation-delay: -5s; }
+        .shape:nth-child(3) { width: 200px; height: 200px; top: 40%; right: 20%; animation-delay: -10s; }
 
         .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 2rem;
             position: relative;
-            z-index: 1;
+            z-index: 2;
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0;
         }
 
         .main-card {
-            background: rgba(255, 255, 255, 0.95);
+            background: var(--glass-bg);
             backdrop-filter: blur(20px);
-            border-radius: 24px;
+            border-radius: 32px;
             box-shadow: var(--shadow-lg);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid var(--glass-border);
             overflow: hidden;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .header {
-            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            background: linear-gradient(135deg, var(--primary), var(--accent));
             color: white;
-            padding: 2rem;
+            padding: 3rem 2rem;
             text-align: center;
             position: relative;
         }
 
-        .header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
-            opacity: 0.1;
-        }
-
         .header h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
+            font-size: 2.25rem;
+            font-weight: 800;
             margin-bottom: 0.5rem;
-            position: relative;
-            z-index: 1;
+            letter-spacing: -0.025em;
         }
 
         .header p {
             font-size: 1.1rem;
             opacity: 0.9;
-            position: relative;
-            z-index: 1;
+            font-weight: 500;
         }
 
         .form-content {
-            padding: 2rem;
+            padding: 3rem;
         }
 
         .form-grid {
@@ -166,108 +128,96 @@
         .form-group {
             display: flex;
             flex-direction: column;
+            gap: 0.5rem;
         }
 
         .form-group label {
             font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 0.5rem;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            color: var(--text-main);
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
-        .form-group input,
-        .form-group select {
+        .form-group label i {
+            color: var(--primary);
+        }
+
+        input, select, textarea {
             width: 100%;
-            padding: 12px 16px;
-            border: 2px solid var(--border-color);
-            border-radius: 8px;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 14px;
             font-size: 1rem;
-            transition: all 0.3s ease;
-            background: var(--surface-color);
-            color: var(--text-primary);
+            font-family: inherit;
+            transition: all 0.2s ease;
+            background: white;
+            color: var(--text-main);
         }
 
-        .form-group textarea {
-            width: 100%;
-            padding: 12px 16px;
-            border: 2px solid var(--border-color);
-            border-radius: 8px;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            background: var(--surface-color);
-            color: var(--text-primary);
-            resize: vertical;
-            min-height: 80px;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
+        input:focus, select:focus, textarea:focus {
             outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-            transform: translateY(-1px);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
         }
 
         .button-group {
             display: flex;
             gap: 1rem;
             justify-content: center;
+            margin-top: 3rem;
             flex-wrap: wrap;
-            margin-top: 2rem;
         }
 
         .btn {
-            padding: 0.875rem 2rem;
+            padding: 1rem 2rem;
             border: none;
-            border-radius: 12px;
+            border-radius: 16px;
             font-size: 1rem;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            font-family: inherit;
-            min-width: 140px;
-            justify-content: center;
+            gap: 0.75rem;
+            text-decoration: none;
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            background: var(--primary);
             color: white;
-            box-shadow: var(--shadow-md);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
+            background: var(--primary-hover);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
         }
 
         .btn-success {
-            background: linear-gradient(135deg, var(--success-color), #059669);
+            background: var(--success);
             color: white;
-            box-shadow: var(--shadow-md);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
         }
 
         .btn-success:hover {
             transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
+            filter: brightness(1.1);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
         }
 
         .btn-danger {
-            background: linear-gradient(135deg, var(--danger-color), #dc2626);
+            background: var(--danger);
             color: white;
-            box-shadow: var(--shadow-md);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
         }
 
         .btn-danger:hover {
             transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
+            filter: brightness(1.1);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
         }
 
         .hidden {
@@ -277,79 +227,32 @@
         #resultado {
             margin-top: 2rem;
             padding: 2rem;
-            background: var(--background-color);
-            border-radius: 16px;
-            border: 1px solid var(--border-color);
+            background: #f8fafc;
+            border-radius: 24px;
+            border: 2px solid var(--border);
         }
 
         #declaracao-content {
             background: white;
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: var(--shadow-sm);
-            line-height: 1.6;
-        }
-
-        #declaracao-content p {
-            margin-bottom: 1rem;
-        }
-
-        #declaracao-content strong {
-            color: var(--text-primary);
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 1rem;
-            }
-
-            .header h1 {
-                font-size: 2rem;
-            }
-
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .button-group {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .btn {
-                width: 100%;
-                max-width: 300px;
-            }
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
         }
 
         @media print {
-            body {
-                background: white;
-            }
+            body { background: white !important; background-image: none !important; }
+            .floating-shapes, .button-group, .no-print, .main-card > .header, .form-content { display: none !important; }
+            .container { margin: 0; padding: 0; max-width: none; }
+            .main-card { background: white !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; }
+            #resultado { margin: 0 !important; padding: 0 !important; border: none !important; background: white !important; }
+            #declaracao-content { box-shadow: none !important; padding: 0 !important; }
+            @page { size: A4; margin: 20mm; }
+        }
 
-            .floating-shapes,
-            .header,
-            .form-content,
-            .button-group {
-                display: none;
-            }
-
-            #resultado {
-                display: block !important;
-                margin: 0;
-                padding: 0;
-                background: white;
-                border: none;
-            }
-
-            #declaracao-content {
-                box-shadow: none;
-                padding: 1rem;
-            }
-
-            .no-print {
-                display: none !important;
-            }
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .form-content { padding: 1.5rem; }
+            .btn { width: 100%; justify-content: center; }
         }
     </style>
 </head>
@@ -371,75 +274,79 @@
                 <div class="form-content">
                     <div class="form-grid">
                         <div class="form-group">
-                            <label for="nome_aluno"><i class="fas fa-user"></i> Nome do Aluno</label>
+                            <label for="nome_aluno"><i class="fas fa-user"></i> Nome do Aluno:</label>
                             <input type="text" id="nome_aluno" name="nome_aluno" required>
                         </div>
 
                         <div class="form-group">
-                            <label for="data_nascimento"><i class="fas fa-calendar"></i> Data de Nascimento</label>
+                            <label for="data_nascimento"><i class="fas fa-calendar-alt"></i> Data de Nascimento:</label>
                             <input type="date" id="data_nascimento" name="data_nascimento" required>
                         </div>
 
                         <div class="form-group">
-                            <label for="cidade_estado"><i class="fas fa-map-marker-alt"></i> Cidade/UF</label>
+                            <label for="cidade_estado"><i class="fas fa-map-marker-alt"></i> Cidade/UF:</label>
                             <input type="text" id="cidade_estado" name="cidade_estado" required>
                         </div>
 
                         <div class="form-group">
-                            <label for="nome_mae"><i class="fas fa-female"></i> Nome da Mãe</label>
+                            <label for="nome_mae"><i class="fas fa-female"></i> Nome da Mãe:</label>
                             <input type="text" id="nome_mae" name="nome_mae" required>
                         </div>
 
                         <div class="form-group">
-                            <label for="nome_pai"><i class="fas fa-male"></i> Nome do Pai</label>
+                            <label for="nome_pai"><i class="fas fa-male"></i> Nome do Pai:</label>
                             <input type="text" id="nome_pai" name="nome_pai" required>
                         </div>
 
                         <div class="form-group">
-                            <label for="endereco"><i class="fas fa-home"></i> Endereço</label>
+                            <label for="endereco"><i class="fas fa-location-arrow"></i> Endereço:</label>
                             <input type="text" id="endereco" name="endereco" required>
                         </div>
 
                         <div class="form-group">
-                            <label for="data_matricula"><i class="fas fa-calendar-plus"></i> Data da Matrícula</label>
+                            <label for="data_matricula"><i class="fas fa-calendar-plus"></i> Data da Matrícula:</label>
                             <input type="date" id="data_matricula" name="data_matricula" required>
                         </div>
 
                         <div class="form-group">
-                            <label for="tipo_declaracao"><i class="fas fa-file-alt"></i> Tipo de Declaração</label>
+                            <label for="tipo_declaracao"><i class="fas fa-file-signature"></i> Tipo de Declaração:</label>
                             <select id="tipo_declaracao" name="tipo_declaracao" onchange="showConditionalFields()" required>
                                 <option value="">Selecione o tipo</option>
                                 <option value="escolaridade">Declaração de Escolaridade</option>
                                 <option value="conclusao">Declaração de Conclusão</option>
                             </select>
                         </div>
+                    </div>
 
-                        <!-- Campos condicionais para Declaração de Conclusão -->
-                        <div id="conclusao_fields" style="display: none;">
+                    <!-- Campos condicionais para Declaração de Conclusão -->
+                    <div id="conclusao_fields" class="hidden">
+                        <div class="form-grid">
                             <div class="form-group">
-                                <label for="nivel_conclusao"><i class="fas fa-graduation-cap"></i> Nível de Ensino Concluído</label>
-                                <select id="nivel_conclusao" name="nivel_conclusao" onchange="showDataConclusao()">
+                                <label for="nivel_conclusao"><i class="fas fa-award"></i> Nível de Ensino Concluído:</label>
+                                <select id="nivel_conclusao" name="nivel_conclusao">
                                     <option value="">Selecione</option>
                                     <option value="fundamental">Ensino Fundamental</option>
-                                    <option value="medio">Ensino Médio</option>
+                                    <option value="medio">Ensino Médio - EJA</option>
                                 </select>
                             </div>
 
-                            <div id="data_conclusao_field" class="form-group" style="display: none;">
-                                <label for="data_conclusao"><i class="fas fa-calendar-check"></i> Data de Conclusão</label>
+                            <div class="form-group">
+                                <label for="data_conclusao"><i class="fas fa-calendar-check"></i> Data de Conclusão:</label>
                                 <input type="date" id="data_conclusao" name="data_conclusao">
                             </div>
 
                             <div class="form-group">
-                                <label for="ano_conclusao"><i class="fas fa-calendar-alt"></i> Ano de Conclusão</label>
+                                <label for="ano_conclusao"><i class="fas fa-calendar-alt"></i> Ano de Conclusão:</label>
                                 <input type="number" id="ano_conclusao" name="ano_conclusao" min="1990" max="2030" placeholder="Ex: 2023">
                             </div>
                         </div>
+                    </div>
 
-                        <!-- Campos para Declaração de Escolaridade -->
-                        <div id="escolaridade_fields" style="display: none;">
+                    <!-- Campos para Declaração de Escolaridade -->
+                    <div id="escolaridade_fields" class="hidden">
+                        <div class="form-grid">
                             <div class="form-group">
-                                <label for="nivel_ensino"><i class="fas fa-school"></i> Nível de Ensino</label>
+                                <label for="nivel_ensino"><i class="fas fa-school"></i> Nível de Ensino:</label>
                                 <select id="nivel_ensino" name="nivel_ensino" onchange="showSeriesOptions()">
                                     <option value="">Selecione</option>
                                     <option value="EJA">Educação de Jovens e Adultos</option>
@@ -450,22 +357,22 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="ano_serie"><i class="fas fa-list-ol"></i> Ano/Série/Etapa</label>
+                                <label for="ano_serie"><i class="fas fa-list-ol"></i> Ano/Série/Etapa:</label>
                                 <select id="ano_serie" name="ano_serie">
                                     <option value="">Selecione o nível de ensino primeiro</option>
                                 </select>
                             </div>
 
                             <div class="form-group">
-                                <label for="ano_letivo"><i class="fas fa-calendar-alt"></i> Ano Letivo</label>
+                                <label for="ano_letivo"><i class="fas fa-calendar-alt"></i> Ano Letivo:</label>
                                 <input type="number" id="ano_letivo" name="ano_letivo" min="1990" max="2030" placeholder="Ex: 2024">
                             </div>
                         </div>
+                    </div>
 
-                        <div class="form-group">
-                            <label for="observacoes"><i class="fas fa-comment"></i> Observações (opcional):</label>
-                            <textarea id="observacoes" name="observacoes" rows="3" placeholder="Digite observações adicionais, se necessário..."></textarea>
-                        </div>
+                    <div class="form-group" style="margin-top: 1.5rem;">
+                        <label for="observacoes"><i class="fas fa-comment-alt"></i> Observações (opcional):</label>
+                        <textarea id="observacoes" name="observacoes" placeholder="Digite observações adicionais, se necessário..."></textarea>
                     </div>
 
                     <div class="button-group">
@@ -478,7 +385,7 @@
                         <button type="button" class="btn btn-danger" onclick="gerarPDF()">
                             <i class="fas fa-file-pdf"></i> Gerar PDF
                         </button>
-                        <button type="button" class="btn btn-secondary" onclick="window.close()">
+                        <button type="button" class="btn" style="background: var(--secondary); color: white;" onclick="window.close()">
                             <i class="fas fa-arrow-left"></i> Voltar
                         </button>
                     </div>
@@ -510,12 +417,10 @@
             const tipoDeclaracao = document.getElementById('tipo_declaracao').value;
             const conclusaoFields = document.getElementById('conclusao_fields');
             const escolaridadeFields = document.getElementById('escolaridade_fields');
-            const dataConclusaoField = document.getElementById('data_conclusao_field');
 
             // Esconder todos os campos condicionais primeiro
             conclusaoFields.style.display = 'none';
             escolaridadeFields.style.display = 'none';
-            dataConclusaoField.style.display = 'none';
 
             // Limpar campos
             document.getElementById('nivel_conclusao').value = '';
@@ -531,6 +436,7 @@
                 // Tornar campos obrigatórios
                 document.getElementById('nivel_conclusao').required = true;
                 document.getElementById('ano_conclusao').required = true;
+                document.getElementById('data_conclusao').required = true;
                 document.getElementById('nivel_ensino').required = false;
                 document.getElementById('ano_serie').required = false;
                 document.getElementById('ano_letivo').required = false;
@@ -543,20 +449,6 @@
                 document.getElementById('nivel_ensino').required = true;
                 document.getElementById('ano_serie').required = true;
                 document.getElementById('ano_letivo').required = true;
-            }
-        }
-
-        function showDataConclusao() {
-            const nivelConclusao = document.getElementById('nivel_conclusao').value;
-            const dataConclusaoField = document.getElementById('data_conclusao_field');
-
-            if (nivelConclusao === 'medio') {
-                dataConclusaoField.style.display = 'block';
-                document.getElementById('data_conclusao').required = true;
-            } else {
-                dataConclusaoField.style.display = 'none';
-                document.getElementById('data_conclusao').required = false;
-                document.getElementById('data_conclusao').value = '';
             }
         }
 
@@ -642,7 +534,7 @@
                     <p style="text-align: center;">CENTRO DE ENSINO FUNDAMENTAL 411 DE SAMAMBAIA</p>
                     <p style="text-align: center;">TEL.: 3318-2454</p><br><br><br>
                     <strong><p style="text-align: center;">DECLARAÇÃO DE ESCOLARIDADE</p></strong><br><br><br>
-                    <p style="text-align: justify;">Declaro para os devidos fins que <strong>${nomeAluno}</strong>, nascido(a) em ${dataNascimento} - ${cidadeEstado}, filho(a) de ${nomeMae} e ${nomePai}, residente na ${endereco}, está regularmente matriculado(a) nesta Unidade Escolar desde ${dataMatricula}, cursando o ${anoSerie} do ${nivelEnsinoTexto} no ano letivo de ${anoLetivo}.</p>
+                    <p style="text-align: justify;">Declaro para os devidos fins que <strong>${nomeAluno}</strong>, nascido(a) em ${dataNascimento} - ${cidadeEstado}, filho(a) de ${nomeMae} e ${nomePai}, residente na ${endereco}, foi regularmente matriculado(a) nesta Unidade Escolar desde ${dataMatricula}, cursando o ${anoSerie} do ${nivelEnsinoTexto} no ano letivo de ${anoLetivo}.</p>
                     <p style="text-align: justify;">Por ser expressão da verdade, firmo a presente declaração.</p><br><br><br><br>
                     <p style="text-align: right;">Samambaia - DF, ${dataEmissao}</p><br>
                     <div style="text-align: center; margin-top: 50px;">
@@ -656,17 +548,10 @@
                 const dataConclusao = document.getElementById('data_conclusao').value;
                 const anoConclusao = document.getElementById('ano_conclusao').value;
 
-                let nivelConclusaoTexto = '';
-                let textoConclusao = '';
-
-                if (nivelConclusao === 'fundamental') {
-                    nivelConclusaoTexto = 'Ensino Fundamental';
-                    textoConclusao = `concluiu o ${nivelConclusaoTexto} nesta Unidade Escolar no ano de ${anoConclusao}`;
-                } else if (nivelConclusao === 'medio') {
-                    nivelConclusaoTexto = 'Ensino Médio';
-                    const dataConclusaoFormatada = dataConclusao ? formatDate(dataConclusao) : '';
-                    textoConclusao = `concluiu o ${nivelConclusaoTexto} nesta Unidade Escolar em ${dataConclusaoFormatada}`;
-                }
+                let nivelConclusaoTexto = (nivelConclusao === 'fundamental') ? 'Ensino Fundamental' : 'Ensino Médio';
+                const dataConclusaoFormatada = dataConclusao ? formatDate(dataConclusao) : '';
+                
+                let textoConclusao = `concluiu o ${nivelConclusaoTexto} nesta Unidade Escolar em ${dataConclusaoFormatada}, no ano de ${anoConclusao}`;
 
                 conteudoDeclaracao = `
                     <p style="text-align: center;">GOVERNO DO DISTRITO FEDERAL</p>
@@ -704,7 +589,7 @@
         }
 
         function imprimir() {
-            const content = document.getElementById('declaracao-content').innerHTML;
+            const content = document.getElementById('resultado').innerHTML;
             const printWindow = window.open('', '', 'height=600,width=800');
             printWindow.document.write(`
                 <html>
@@ -732,7 +617,7 @@
         }
 
         function gerarPDF() {
-            const element = document.getElementById('declaracao-content');
+            const element = document.getElementById('resultado');
             html2pdf()
                 .set({
                     margin: 10,

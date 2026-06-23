@@ -7,42 +7,265 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        :root { --primary-dark:#1a365d; --primary-blue:#2563eb; --secondary-blue:#3b82f6; --accent-blue:#60a5fa; --light-blue:#dbeafe; --text-dark:#1e293b; --text-light:#64748b; --bg-light:#f8fafc; --white:#ffffff; --shadow:rgba(0,0,0,0.1); }
-        * { margin:0; padding:0; box-sizing:border-box; }
-        body { font-family:'Inter',sans-serif; background:linear-gradient(135deg,#667eea 0%,#764ba2 100%); min-height:100vh; position:relative; overflow-x:hidden; }
-        .floating-shapes{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
-        .shape{position:absolute;background:rgba(255,255,255,.1);border-radius:50%;animation:float 6s ease-in-out infinite}
-        .shape:nth-child(1){width:80px;height:80px;top:20%;left:10%;animation-delay:0s}
-        .shape:nth-child(2){width:120px;height:120px;top:60%;right:10%;animation-delay:2s}
-        .shape:nth-child(3){width:60px;height:60px;bottom:20%;left:20%;animation-delay:4s}
-        @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-20px) rotate(180deg)}}
-        .container{position:relative;z-index:2;max-width:900px;margin:20px auto;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.1);padding:40px;border:1px solid rgba(255,255,255,.2)}
-        .header{text-align:center;margin-bottom:30px}
-        .header h1{background:linear-gradient(135deg,var(--primary-dark),var(--primary-blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:2.5rem;font-weight:700;margin-bottom:10px;position:relative}
-        .header h1::after{content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:80px;height:4px;background:linear-gradient(135deg,var(--primary-blue),var(--secondary-blue));border-radius:2px}
-        .no-print{color:var(--text-light);font-size:1rem;margin-bottom:20px}
-        .form-section{background:var(--white);border-radius:15px;padding:30px;margin-bottom:20px;box-shadow:0 5px 15px rgba(0,0,0,.08);border:1px solid rgba(37,99,235,.1)}
-        .form-group{margin-bottom:20px}
-        label{display:block;font-weight:600;color:var(--text-dark);margin-bottom:8px;font-size:.9rem}
-        input,select,textarea{width:100%;padding:12px 16px;border:2px solid #e2e8f0;border-radius:10px;font-size:1rem;transition:all .3s ease;background:var(--white);color:var(--text-dark)}
-        textarea{resize:vertical;min-height:80px;font-family:'Inter',sans-serif}
-        input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary-blue);box-shadow:0 0 0 3px rgba(37,99,235,.1);transform:translateY(-1px)}
-        .btn-group{display:flex;gap:15px;justify-content:center;margin-top:30px;flex-wrap:wrap}
-        .btn{padding:12px 30px;border:none;border-radius:10px;font-size:1rem;font-weight:600;cursor:pointer;transition:all .3s ease;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-width:140px;justify-content:center}
-        .btn-primary{background:linear-gradient(135deg,var(--primary-blue),var(--secondary-blue));color:#fff;box-shadow:0 4px 15px rgba(37,99,235,.3)}
-        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(37,99,235,.4)}
-        .btn-success{background:linear-gradient(135deg,#10b981,#059669);color:#fff;box-shadow:0 4px 15px rgba(16,185,129,.3)}
-        .btn-success:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(16,185,129,.4)}
-        .btn-danger{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;box-shadow:0 4px 15px rgba(239,68,68,.3)}
-        .btn-danger:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(239,68,68,.4)}
-        .hidden{display:none}
-        #declaracao-content{background:var(--white);padding:30px;border-radius:15px;margin-top:20px;box-shadow:0 5px 15px rgba(0,0,0,.08);border:1px solid rgba(37,99,235,.1)}
-        #declaracao-content p{margin:10px 0;line-height:1.6;color:var(--text-dark)}
-        #declaracao-content strong{color:var(--primary-dark)}
-        .assinatura-area{margin-top:120px;text-align:center}
-        .assinatura-linha{display:inline-block;border-top:2px solid #000;width:320px;padding-top:6px}
-        @media print{body{background:#fff;margin:0;padding:0}.floating-shapes{display:none}.container{background:#fff;box-shadow:none;border:none;margin:0;padding:15px;max-width:none}.btn-group,.no-print{display:none!important}@page{size:A4;margin:20mm}#declaracao-content{background-image:url('images/logomarca.png');background-size:cover;background-repeat:no-repeat;background-position:center;opacity:.1;position:relative}.assinatura-area{margin-top:120px;text-align:center}.assinatura-linha{display:block;margin:0 auto;border-top:2px solid #000;width:320px;padding-top:6px;text-align:center}}
-        @media (max-width:768px){.container{margin:10px;padding:20px}.btn-group{flex-direction:column;align-items:center}.btn{width:100%;max-width:300px}}
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #64748b;
+            --accent: #0ea5e9;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f172a;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.15) 0px, transparent 50%);
+        }
+
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .shape {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(14, 165, 233, 0.1));
+            border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%;
+            animation: morph 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes morph {
+            0% { border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%; transform: translate(0, 0) rotate(0deg); }
+            100% { border-radius: 63% 37% 37% 63% / 56% 59% 41% 44%; transform: translate(100px, 50px) rotate(180deg); }
+        }
+
+        .shape:nth-child(1) { width: 400px; height: 400px; top: -100px; left: -100px; }
+        .shape:nth-child(2) { width: 300px; height: 300px; bottom: -50px; right: -50px; animation-delay: -5s; }
+        .shape:nth-child(3) { width: 200px; height: 200px; top: 40%; right: 20%; animation-delay: -10s; }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0;
+        }
+
+        .main-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--glass-border);
+            overflow: hidden;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.025em;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .form-content {
+            padding: 3rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group label i {
+            color: var(--primary);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            background: white;
+            color: var(--text-main);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: var(--primary-hover);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #resultado {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: #f8fafc;
+            border-radius: 24px;
+            border: 2px solid var(--border);
+        }
+
+        #declaracao-content {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .assinatura-area {
+            margin-top: 80px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+        }
+
+        .assinatura-linha {
+            border-top: 1px solid black;
+            width: 320px;
+            padding-top: 10px;
+        }
+
+        @media print {
+            body { background: white !important; background-image: none !important; }
+            .floating-shapes, .button-group, .no-print, .main-card > .header, .form-content { display: none !important; }
+            .container { margin: 0; padding: 0; max-width: none; }
+            .main-card { background: white !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; }
+            #resultado { margin: 0 !important; padding: 0 !important; border: none !important; background: white !important; }
+            #declaracao-content { box-shadow: none !important; padding: 0 !important; }
+            @page { size: A4; margin: 20mm; }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .form-content { padding: 1.5rem; }
+            .btn { width: 100%; justify-content: center; }
+        }
     </style>
     <style>
         /* título interno para impressão e tela */
@@ -61,103 +284,110 @@
     </div>
 
     <div class="container">
-        <div class="header">
-            <h1>Declaração de Residência</h1>
-            <p class="no-print">Preencha os campos para gerar a declaração.</p>
+        <div class="main-card">
+            <div class="header">
+                <h1><i class="fas fa-map-marker-alt"></i> Declaração de Residência</h1>
+                <p class="no-print">Preencha os campos para gerar a declaração.</p>
+            </div>
+
+            <form id="form-residencia" onsubmit="event.preventDefault(); gerarDeclaracaoResidencia();">
+                <div class="form-content">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="declarante"><i class="fas fa-user-tie"></i> Nome do Declarante (responsável):</label>
+                            <input type="text" id="declarante" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cpf_declarante"><i class="fas fa-id-card"></i> CPF do Declarante:</label>
+                            <input type="text" id="cpf_declarante" placeholder="000.000.000-00" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rg_declarante"><i class="fas fa-id-badge"></i> RG do Declarante:</label>
+                            <input type="text" id="rg_declarante" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="orgao_expedidor"><i class="fas fa-university"></i> Órgão Expedidor:</label>
+                            <input type="text" id="orgao_expedidor" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="aluno"><i class="fas fa-user-graduate"></i> Nome do(a) Aluno(a):</label>
+                            <input type="text" id="aluno" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cpf_aluno"><i class="fas fa-id-card"></i> CPF do(a) Aluno(a) (se houver):</label>
+                            <input type="text" id="cpf_aluno" placeholder="opcional">
+                        </div>
+                        <div class="form-group">
+                            <label for="endereco"><i class="fas fa-home"></i> Endereço (Rua, nº e compl.):</label>
+                            <input type="text" id="endereco" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bairro"><i class="fas fa-map-signs"></i> Bairro:</label>
+                            <input type="text" id="bairro" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cidade"><i class="fas fa-city"></i> Cidade:</label>
+                            <input type="text" id="cidade" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="estado"><i class="fas fa-map"></i> Estado:</label>
+                            <input type="text" id="estado" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cep"><i class="fas fa-envelope"></i> CEP:</label>
+                            <input type="text" id="cep" placeholder="00000-000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="referencia"><i class="fas fa-location-arrow"></i> Ponto de referência:</label>
+                            <input type="text" id="referencia" placeholder="Opcional">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 1.5rem;">
+                        <label for="base_legal"><i class="fas fa-gavel"></i> Base legal (opcional):</label>
+                        <textarea id="base_legal" placeholder="Ex.: Lei 7.115/83, art. 2º..."></textarea>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-file-alt"></i> Gerar Declaração</button>
+                        <button type="button" class="btn btn-success" onclick="imprimir()"><i class="fas fa-print"></i> Imprimir</button>
+                        <button type="button" class="btn btn-danger" onclick="gerarPDFResidencia()"><i class="fas fa-file-pdf"></i> Gerar PDF</button>
+                        <button type="button" class="btn" style="background: var(--secondary); color: white;" onclick="window.close()"><i class="fas fa-arrow-left"></i> Voltar</button>
+                    </div>
+
+                    <div id="resultado" class="hidden">
+                        <div id="declaracao-content">
+                            <div style="text-align:center; margin-bottom: 20px;">
+                                <p>GOVERNO DO DISTRITO FEDERAL</p>
+                                <p>SECRETARIA DE ESTADO DE EDUCAÇÃO</p>
+                                <p>COORDENAÇÃO REGIONAL DE ENSINO DE SAMAMBAIA</p>
+                                <p><strong>CENTRO DE ENSINO FUNDAMENTAL 411 DE SAMAMBAIA</strong></p>
+                                <p>TEL.: 3318-2454</p>
+                            </div>
+
+                            <h2 style="text-align:center; margin: 30px 0;">DECLARAÇÃO DE RESIDÊNCIA</h2>
+
+                            <p style="text-align:justify; line-height: 1.8;">Eu, <strong><span id="out-declarante"></span></strong>, inscrito(a) no CPF nº <strong><span id="out-cpf-declarante"></span></strong>, portador(a) do RG nº <strong><span id="out-rg-declarante"></span></strong>, órgão expedidor <strong><span id="out-orgao-expedidor"></span></strong>, responsável pelo(a) aluno(a): <strong><span id="out-aluno"></span></strong> <span id="out-cpf-aluno-block"></span>, DECLARO, para os devidos fins de comprovação de residência, sob as penas da Lei nº 7.115/83, art. 2º, que sou residente e domiciliado(a) no(a): <strong><span id="out-endereco"></span></strong>, Bairro <strong><span id="out-bairro"></span></strong>, Cidade <strong><span id="out-cidade"></span></strong> - <strong><span id="out-estado"></span></strong>, CEP <strong><span id="out-cep"></span></strong> <span id="out-referencia-block"></span>.</p>
+
+                            <p style="text-align:justify; line-height: 1.8; margin-top: 20px;">Declaro ainda, estar ciente de que a falsidade da presente declaração poderá implicar na sanção penal prevista no Art. 299 do Código Penal, conforme transcrição abaixo:</p>
+
+                            <div style="font-style: italic; margin-top: 20px; font-size: 0.9em; line-height: 1.5; border-left: 4px solid var(--border); padding-left: 15px;">
+                                <p style="text-align:justify;"><strong>Art. 299</strong> - Omitir, em documento público ou particular, declaração que dele devia constar, ou nele inserir ou fazer inserir declaração falsa ou diversa da que devia ser escrita, com o fim de prejudicar direito, criar obrigação ou alterar a verdade sobre fato juridicamente relevante: <strong>Pena</strong> - reclusão, de 1 (um) a 5 (cinco) anos, e multa, se o documento é público, e reclusão de 1 (um) a 3 (três) anos, e multa, se o documento é particular.</p>
+                                <p style="text-align:justify; margin-top: 10px;"><strong>Lei 7.115/83, Art. 2º</strong> - Se comprovadamente falsa a declaração, sujeitar-se-á o declarante às sanções civis, administrativas e criminais previstas na legislação aplicável.</p>
+                            </div>
+
+                            <div id="base-legal-section" style="margin-top:20px;"></div>
+
+                            <p style="text-align:right; margin-top: 50px;">Samambaia - DF, <span id="out-data"></span></p>
+
+                            <div class="assinatura-area">
+                                <div class="assinatura-linha">Secretário(a) Escolar</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
         </div>
-
-        <form id="form-residencia" onsubmit="event.preventDefault(); gerarDeclaracaoResidencia();">
-            <div class="form-section">
-                <div class="form-group">
-                    <label for="declarante">Nome do Declarante (responsável):</label>
-                    <input type="text" id="declarante" required>
-                </div>
-                <div class="form-group">
-                    <label for="cpf_declarante">CPF do Declarante:</label>
-                    <input type="text" id="cpf_declarante" placeholder="000.000.000-00" required>
-                </div>
-                <div class="form-group">
-                    <label for="rg_declarante">RG do Declarante:</label>
-                    <input type="text" id="rg_declarante" required>
-                </div>
-                <div class="form-group">
-                    <label for="orgao_expedidor">Órgão Expedidor:</label>
-                    <input type="text" id="orgao_expedidor" required>
-                </div>
-                <div class="form-group">
-                    <label for="aluno">Nome do(a) Aluno(a):</label>
-                    <input type="text" id="aluno" required>
-                </div>
-                <div class="form-group">
-                    <label for="cpf_aluno">CPF do(a) Aluno(a) (se houver):</label>
-                    <input type="text" id="cpf_aluno" placeholder="opcional">
-                </div>
-                <div class="form-group">
-                    <label for="endereco">Endereço (Rua, número e complemento):</label>
-                    <input type="text" id="endereco" required>
-                </div>
-                <div class="form-group">
-                    <label for="bairro">Bairro:</label>
-                    <input type="text" id="bairro" required>
-                </div>
-                <div class="form-group">
-                    <label for="cidade">Cidade:</label>
-                    <input type="text" id="cidade" required>
-                </div>
-                <div class="form-group">
-                    <label for="estado">Estado:</label>
-                    <input type="text" id="estado" required>
-                </div>
-                <div class="form-group">
-                    <label for="cep">CEP:</label>
-                    <input type="text" id="cep" placeholder="00000-000" required>
-                </div>
-                <div class="form-group">
-                    <label for="referencia">Ponto de referência (opcional):</label>
-                    <input type="text" id="referencia" placeholder="Opcional">
-                </div>
-                <div class="form-group">
-                    <label for="base_legal">Base legal (opcional - aparecerá ao final):</label>
-                    <textarea id="base_legal" rows="3" placeholder="Ex.: Lei 7.115/83, art. 2º..."></textarea>
-                </div>
-            </div>
-
-            <div class="btn-group">
-                <button type="submit" class="btn btn-primary"><i class="fas fa-file-alt"></i> Gerar Declaração</button>
-                <button type="button" class="btn btn-success" onclick="imprimir()"><i class="fas fa-print"></i> Imprimir</button>
-                <button type="button" class="btn btn-danger" onclick="gerarPDFResidencia()"><i class="fas fa-file-pdf"></i> Gerar PDF</button>
-                <button type="button" class="btn btn-secondary" onclick="window.close()"><i class="fas fa-arrow-left"></i> Voltar</button>
-            </div>
-
-            <div id="resultado" class="hidden">
-                <div id="declaracao-content">
-                    <p style="text-align:center;">GOVERNO DO DISTRITO FEDERAL</p>
-                    <p style="text-align:center;">SECRETARIA DE ESTADO DE EDUCAÇÃO</p>
-                    <p style="text-align:center;">COORDENAÇÃO REGIONAL DE ENSINO DE SAMAMBAIA</p>
-                    <p style="text-align:center;">CENTRO DE ENSINO FUNDAMENTAL 411 DE SAMAMBAIA</p>
-                    <p style="text-align:center;">TEL.: 3318-2454</p><br><br><br>
-                    <strong><p style="text-align:center;">DECLARAÇÃO DE RESIDÊNCIA</p></strong><br><br><br>
-
-                    <p style="text-align:justify;">Eu, <strong><span id="out-declarante"></span></strong>, inscrito(a) no CPF nº <strong><span id="out-cpf-declarante"></span></strong>, portador(a) do RG nº <strong><span id="out-rg-declarante"></span></strong>, órgão expedidor <strong><span id="out-orgao-expedidor"></span></strong>, responsável pelo(a) aluno(a): <strong><span id="out-aluno"></span></strong> <span id="out-cpf-aluno-block"></span>, DECLARO, para os devidos fins de comprovação de residência, sob as penas da Lei nº 7.115/83, art. 2º, que sou residente e domiciliado(a) no(a): <strong><span id="out-endereco"></span></strong>, Bairro <strong><span id="out-bairro"></span></strong>, Cidade <strong><span id="out-cidade"></span></strong> - <strong><span id="out-estado"></span></strong>, CEP <strong><span id="out-cep"></span></strong> <span id="out-referencia-block"></span>.</p>
-
-                    <p style="text-align:justify;">Declaro ainda, estar ciente de que a falsidade da presente declaração poderá implicar na sanção penal prevista no Art. 299 do Código Penal, conforme transcrição abaixo:</p>
-
-                    <div style="font-style: italic; margin-top: 10px; font-size: 0.95em; line-height: 1.5;">
-                        <p style="text-align:justify;"><strong>Art. 299</strong> - Omitir, em documento público ou particular, declaração que dele devia constar, ou nele inserir ou fazer inserir declaração falsa ou diversa da que devia ser escrita, com o fim de prejudicar direito, criar obrigação ou alterar a verdade sobre fato juridicamente relevante: <strong>Pena</strong> - reclusão, de 1 (um) a 5 (cinco) anos, e multa, se o documento é público, e reclusão de 1 (um) a 3 (três) anos, e multa, se o documento é particular.</p>
-                        <p style="text-align:justify; margin-top: 8px;"><strong>Lei 7.115/83, Art. 2º</strong> - Se comprovadamente falsa a declaração, sujeitar-se-á o declarante às sanções civis, administrativas e criminais previstas na legislação aplicável.</p>
-                    </div>
-
-                    <div id="base-legal-section" style="margin-top:15px;"></div>
-
-                    <br><br>
-                    <p style="text-align:right;">Samambaia - DF, <span id="out-data"></span></p>
-
-                    <div class="assinatura-area">
-                        <div class="assinatura-linha">Secretário(a) Escolar</div>
-                    </div>
-                </div>
-            </div>
-        </form>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>

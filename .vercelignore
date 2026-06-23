@@ -1,0 +1,8 @@
+passivo/
+vendor/
+vendor.zip
+*.xlsx
+*.xls
+Dockerfile
+docker-compose.yml
+*.txt
