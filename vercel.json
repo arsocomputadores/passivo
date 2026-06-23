@@ -1,26 +1,14 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
-<<<<<<< HEAD
   "builds": [
-    { "src": "**/*.php", "use": "@vercel/php" }
+    { "src": "*.php", "use": "@vercel/php" },
+    { "src": "controller/*.php", "use": "@vercel/php" },
+    { "src": "views/*.php", "use": "@vercel/php" }
   ],
   "routes": [
-    { "src": "/", "dest": "/index.php" }
-=======
-  "functions": {
-    "*.php": {
-      "runtime": "vercel-php@0.7.4",
-      "includeFiles": "{vendor/**,images/**,styles_modern.css,*.html,auth.php,db_connection.php}"
-    },
-    "controller/*.php": {
-      "runtime": "vercel-php@0.7.4",
-      "includeFiles": "{vendor/**,auth.php,db_connection.php}"
-    }
-  },
-  "routes": [
     { "handle": "filesystem" },
-    { "src": "/$", "dest": "/index.php" },
-    { "src": "/(.*)", "dest": "/$1" }
->>>>>>> 78f4d48 (Preparar projeto para Vercel com TiDB)
+    { "src": "^/$", "dest": "/index.php" },
+    { "src": "^/(.*)$", "dest": "/$1" }
   ]
 }
