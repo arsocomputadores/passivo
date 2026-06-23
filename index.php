@@ -1,9 +1,18 @@
 <?php
+<<<<<<< HEAD
 session_start();
 if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
     header("Location: home.php");
+=======
+require_once './auth.php';
+
+if (get_logged_in_user() !== null) {
+    header('Location: home.php');
+>>>>>>> 78f4d48 (Preparar projeto para Vercel com TiDB)
     exit();
 }
+
+$flashMessage = pop_flash_message();
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -264,6 +273,7 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
                 <i class="fas fa-arrow-right"></i>
             </button>
 
+<<<<<<< HEAD
             <?php
             if (isset($_SESSION['message'])) {
                 echo '<div class="error-message">
@@ -273,6 +283,14 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
                 unset($_SESSION['message']);
             }
             ?>
+=======
+            <?php if ($flashMessage !== null): ?>
+                <div class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <?php echo htmlspecialchars((string) ($flashMessage['message'] ?? 'Erro ao autenticar.')); ?>
+                </div>
+            <?php endif; ?>
+>>>>>>> 78f4d48 (Preparar projeto para Vercel com TiDB)
         </form>
 
         <div class="footer-text">

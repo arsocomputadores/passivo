@@ -1,4 +1,5 @@
 <?php
+<<<<<<< HEAD
 session_start();
 require_once './db_connection.php';
 
@@ -7,6 +8,12 @@ if (!isset($_SESSION['login']) || $_SESSION['login'] !== true) {
     exit();
 }
 
+=======
+require_once './auth.php';
+require_login();
+require_once './db_connection.php';
+
+>>>>>>> 78f4d48 (Preparar projeto para Vercel com TiDB)
 $duplicados = [];
 $passivosDuplicados = [];
 $consultaExecutada = false;

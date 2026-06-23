@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once './auth.php';
+require_login();
 require_once './db_connection.php';
 
 $result = [];

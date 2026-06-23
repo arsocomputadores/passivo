@@ -1,2 +1,26 @@
+<<<<<<< HEAD
 /passivo
 /vendor.zip
+=======
+# Dependências (instaladas no deploy via composer)
+/vendor/
+
+# Ambiente local
+.env
+.env.*
+
+# Docker / dados locais
+database/passivo_data.sql
+
+# Subpasta duplicada antiga
+/passivo/
+
+# Vercel
+.vercel
+
+# SO / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+>>>>>>> 78f4d48 (Preparar projeto para Vercel com TiDB)

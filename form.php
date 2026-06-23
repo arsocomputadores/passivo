@@ -1,5 +1,10 @@
 <?php
+<<<<<<< HEAD
 session_start();
+=======
+require_once './auth.php';
+require_login();
+>>>>>>> 78f4d48 (Preparar projeto para Vercel com TiDB)
 
 // Verificar se há mensagem de confirmação
 $showModal = false;
@@ -53,7 +58,14 @@ if (isset($_GET['id'])) {
 } else {
     // Para novos cadastros, gerar próximo número do passivo
     require_once './db_connection.php';
-    $queryMax = "SELECT MAX(CAST(numero_passivo AS UNSIGNED)) as max_passivo FROM alunos WHERE numero_passivo REGEXP '^[0-9]+$'";
+    $queryMax = "
+        SELECT GREATEST(
+            COALESCE(MAX(CAST(numero_passivo AS UNSIGNED)), 28911),
+            COALESCE((SELECT valor_atual FROM app_sequences WHERE nome = 'numero_passivo'), 28911)
+        ) AS max_passivo
+        FROM alunos
+        WHERE numero_passivo REGEXP '^[0-9]+$'
+    ";
     $stmtMax = $conn->prepare($queryMax);
     $stmtMax->execute();
     $result = $stmtMax->fetch(PDO::FETCH_ASSOC);

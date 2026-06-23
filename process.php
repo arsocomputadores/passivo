@@ -1,4 +1,6 @@
 <?php
+require_once './auth.php';
+require_login();
 require_once './db_connection.php';
 
 try {
@@ -28,14 +30,23 @@ try {
             $conn->beginTransaction();
             
             try {
-                // Buscar o maior número do passivo existente
-                $queryMax = "SELECT MAX(numero_passivo) as max_passivo FROM alunos WHERE numero_passivo REGEXP '^[0-9]+$'";
-                $stmtMax = $conn->prepare($queryMax);
-                $stmtMax->execute();
-                $result = $stmtMax->fetch(PDO::FETCH_ASSOC);
-                
-                // Definir próximo número do passivo (mínimo 28912)
-                $proximoPassivoNumero = max(28912, (int)($result['max_passivo'] ?? 28911) + 1);
+                // Mantém a sequência consistente mesmo com múltiplas execuções concorrentes.
+                $stmtSeedSequence = $conn->prepare("
+                    INSERT INTO app_sequences (nome, valor_atual)
+                    SELECT 'numero_passivo', COALESCE(MAX(CAST(numero_passivo AS UNSIGNED)), 28911)
+                    FROM alunos
+                    ON DUPLICATE KEY UPDATE valor_atual = GREATEST(valor_atual, VALUES(valor_atual))
+                ");
+                $stmtSeedSequence->execute();
+
+                $stmtNextSequence = $conn->prepare("
+                    UPDATE app_sequences
+                    SET valor_atual = LAST_INSERT_ID(valor_atual + 1)
+                    WHERE nome = 'numero_passivo'
+                ");
+                $stmtNextSequence->execute();
+
+                $proximoPassivoNumero = (int) $conn->lastInsertId();
                 
                 // Inserir novo registro com número do passivo como inteiro
                 $stmt = $conn->prepare("INSERT INTO alunos (nome, data_nascimento, numero_passivo, caixa, matricula) VALUES (:nome, :dataNascimento, :numeroPassivo, :caixa, :matricula)");
@@ -48,17 +59,7 @@ try {
                 
                 $conn->commit();
                 
-                // Redirecionar com mensagem de sucesso para novo cadastro
-                // Sucesso no cadastro
                 header("Location: ./form.php?msg=success&passivo=" . $proximoPassivoNumero);
-                exit();
-                
-                // Sucesso na atualização
-                header("Location: ./form.php?msg=updated");
-                exit();
-                
-                // Erro
-                header("Location: ./form.php?msg=error&details=" . urlencode($e->getMessage()));
                 exit();
             } catch (Exception $e) {
                 $conn->rollback();

@@ -1,28 +1,30 @@
 <?php
 
-require_once '../db_connection.php';
+require_once dirname(__DIR__) . '/auth.php';
+require_once dirname(__DIR__) . '/db_connection.php';
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $user = trim($_POST['username'] ?? '');
+    $pass = (string) ($_POST['password'] ?? '');
 
-    $user = $_POST['username'];
-    $pass = $_POST['password'];
-
-    $stmt = $conn->prepare("SELECT * FROM usuario WHERE nome = :user AND senha = :pass");
+    $stmt = $conn->prepare('SELECT * FROM usuario WHERE usuario = :user OR nome = :user LIMIT 1');
     $stmt->bindValue(':user', $user, PDO::PARAM_STR);
-    $stmt->bindValue(':pass', $pass, PDO::PARAM_STR);
     $stmt->execute();
-    $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $result = $stmt->fetch();
 
-    if (count($result) > 0) {
-        session_start();
-        $_SESSION['login'] = true; 
-        $_SESSION['login_time'] = time();
-        header("Location: ../home.php");
-        exit();
-    } else {
-        session_start();
-        $_SESSION['message'] = "Usuário ou senha inválidos.";
-        header("Location: ../index.php");
+    $passwordMatches = false;
+    if ($result && isset($result['senha'])) {
+        $storedPassword = (string) $result['senha'];
+        $passwordMatches = hash_equals($storedPassword, $pass) || password_verify($pass, $storedPassword);
+    }
+
+    if ($result && $passwordMatches) {
+        login_user($result);
+        header('Location: ../home.php');
         exit();
     }
+
+    set_flash_message('Usuário ou senha inválidos.');
+    header('Location: ../index.php');
+    exit();
 }
