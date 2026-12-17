@@ -34,7 +34,6 @@ if (isset($_POST['submit']) || isset($_POST['search_action'])) {
     exit();
 }
 
-<<<<<<< HEAD
 if (isset($_GET['clear'])) {
     $_SESSION['search_results'] = [];
     $_SESSION['search_submitted'] = false;
@@ -49,12 +48,11 @@ $is_search_submit = isset($_SESSION['search_submitted']) ? $_SESSION['search_sub
 if (isset($_POST['submit']) || isset($_POST['search_action'])) {
     $nome = isset($_POST['nome']) ? trim($_POST['nome']) : '';
     $data_nascimento = isset($_POST['data_nascimento']) ? trim($_POST['data_nascimento']) : '';
-=======
+}
 $form_data = [
     'nome' => trim((string) ($_GET['nome'] ?? '')),
     'data_nascimento' => trim((string) ($_GET['data_nascimento'] ?? '')),
 ];
->>>>>>> 78f4d48 (Preparar projeto para Vercel com TiDB)
 
 $is_search_submit = isset($_GET['searched']) && $_GET['searched'] === '1';
 $result = [];
@@ -63,66 +61,6 @@ if ($is_search_submit) {
     $query = 'SELECT * FROM alunos WHERE 1=1';
     $params = [];
     $conditions = [];
-<<<<<<< HEAD
-    
-    if (!empty($nome)) {
-        $conditions[] = "UPPER(nome) LIKE UPPER(:nome)";
-        $params[':nome'] = "%$nome%";
-    }
-    
-    if (!empty($data_nascimento)) {
-        // Tentar converter dd/mm/aaaa para yyyy-mm-dd
-        if (preg_match('/^(\d{2})\/(\d{2})\/(\d{4})$/', $data_nascimento, $matches)) {
-            $dia = $matches[1];
-            $mes = $matches[2];
-            $ano = $matches[3];
-            
-            if (checkdate($mes, $dia, $ano)) {
-                $data_formatada = "$ano-$mes-$dia";
-                $conditions[] = "data_nascimento = :data_nascimento";
-                $params[':data_nascimento'] = $data_formatada;
-            }
-        } else {
-            // Se não estiver no formato dd/mm/aaaa, tentar busca direta (caso o banco use outro formato ou texto)
-            $conditions[] = "data_nascimento LIKE :data_nasc_raw";
-            $params[':data_nasc_raw'] = "%$data_nascimento%";
-        }
-    }
-    
-    if (!empty($conditions)) {
-        $query .= " AND (" . implode(" OR ", $conditions) . ")";
-    } else {
-        // Se o botão foi clicado mas os campos estão vazios, recarregar para limpar
-        session_write_close();
-        header("Location: home.php?clear=1");
-        exit();
-    }
-
-    $stmt = $conn->prepare($query);
-    $stmt->execute($params);
-    $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-    // Armazenar na sessão para evitar erro de reenvio
-    $_SESSION['search_results'] = $result;
-    $_SESSION['search_submitted'] = true;
-    $_SESSION['search_form_data'] = [
-        'nome' => $nome,
-        'data_nascimento' => $data_nascimento
-    ];
-    
-    // Armazenar o último nome pesquisado (se não estiver vazio)
-    if (!empty($nome)) {
-        $_SESSION['ultimo_pesquisado'] = $nome;
-    }
-
-    session_write_close();
-    header("Location: home.php");
-    exit();
-}
-
-// Obter dados do formulário da sessão para manter preenchido
-$form_data = $_SESSION['search_form_data'] ?? ['nome' => '', 'data_nascimento' => ''];
-=======
 
     if ($form_data['nome'] !== '') {
         $conditions[] = 'UPPER(nome) LIKE UPPER(:nome)';
@@ -149,12 +87,11 @@ $form_data = $_SESSION['search_form_data'] ?? ['nome' => '', 'data_nascimento' =
         $query .= ' AND (' . implode(' OR ', $conditions) . ')';
         $stmt = $conn->prepare($query);
         $stmt->execute($params);
-        $result = $stmt->fetchAll();
+        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }
 
 $ultimoPesquisado = $_COOKIE['passivo_last_search'] ?? 'Nenhuma';
->>>>>>> 78f4d48 (Preparar projeto para Vercel com TiDB)
 
 // Verificar se há mensagens para exibir
 if (isset($_GET['msg'])) {
@@ -858,11 +795,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <span>CEF 411 de Samambaia</span>
         </a>
         <div class="nav-user">
-<<<<<<< HEAD
-            <span><i class="fas fa-user-circle"></i> <?php echo htmlspecialchars($_SESSION['usuario_nome'] ?? 'Administrador'); ?></span>
-=======
             <span><i class="fas fa-user-circle"></i> <?php echo htmlspecialchars($loggedUser['nome'] ?? 'Administrador'); ?></span>
->>>>>>> 78f4d48 (Preparar projeto para Vercel com TiDB)
             <a href="logout.php" style="color: white; text-decoration: none;" title="Sair">
                 <i class="fas fa-sign-out-alt"></i>
             </a>
@@ -893,6 +826,9 @@ document.addEventListener('DOMContentLoaded', function() {
                         </button>
                         <button class="nav-item" onclick="emitirResidencia()">
                             <i class="fas fa-map-marker-alt"></i> Declaração de Residência
+                        </button>
+                        <button class="nav-item" onclick="emitirRegularidadeDiario()">
+                            <i class="fas fa-file-circle-check"></i> Regularidade do Diário de Classe
                         </button>
                     </nav>
                 </div>
@@ -972,11 +908,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <div class="stat-info">
                             <h4>Última Pesquisa</h4>
                             <p style="font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 180px;">
-<<<<<<< HEAD
-                                <?php echo htmlspecialchars($_SESSION['ultimo_pesquisado'] ?? 'Nenhuma'); ?>
-=======
                                 <?php echo htmlspecialchars($ultimoPesquisado); ?>
->>>>>>> 78f4d48 (Preparar projeto para Vercel com TiDB)
                             </p>
                         </div>
                     </div>
@@ -1089,8 +1021,8 @@ document.addEventListener('DOMContentLoaded', function() {
         function emitirResidencia() {
             window.open('residencia.html', '_blank');
         }
-        function emitirHeSgeEf() {
-            window.open('hesge.html', '_blank');
+        function emitirRegularidadeDiario() {
+            window.open('regularidade_diario.html', '_blank');
         }
 
         function closeModal() {

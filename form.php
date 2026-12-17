@@ -1,10 +1,6 @@
 <?php
-<<<<<<< HEAD
-session_start();
-=======
 require_once './auth.php';
 require_login();
->>>>>>> 78f4d48 (Preparar projeto para Vercel com TiDB)
 
 // Verificar se há mensagem de confirmação
 $showModal = false;
